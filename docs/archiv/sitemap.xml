@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- [DOPLNIŤ: URL] – nahraď SITE_URL skutočnou adresou webu -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>SITE_URL/</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+</urlset>

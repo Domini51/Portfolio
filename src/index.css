@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+
+/* ---------- Písma (lokálne, zmenšené na latinku + slovenčinu/češtinu) ---------- */
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 450 800;
+  font-stretch: 75% 100%;
+  src: url('./assets/fonts/bricolage-latin.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2192;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 450 800;
+  font-stretch: 75% 100%;
+  src: url('./assets/fonts/bricolage-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-017F;
+}
+@font-face {
+  font-family: 'Literata Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 350 700;
+  src: url('./assets/fonts/literata-latin.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2192;
+}
+@font-face {
+  font-family: 'Literata Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 350 700;
+  src: url('./assets/fonts/literata-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-017F;
+}
+
+/* ---------- Dizajnové tokeny ---------- */
+@theme {
+  --color-paper: #f3ede2;
+  --color-paper-2: #e9e1d2;
+  --color-paper-3: #ddd2bf;
+  --color-forest: #1e3b2f;
+  --color-forest-2: #2b5141;
+  --color-forest-ink: #16291f;
+  --color-moss: #4a5a4f; /* sekundárny text: 6,3 : 1 na papieri, 5,6 : 1 na paper-2 */
+  --color-oak: #a0713f; /* akcent – čiary, ikony, dekor */
+  --color-oak-ink: #7a522c; /* akcent v drobnom texte: 5,9 : 1 na papieri */
+  --color-oak-light: #e6d3b8;
+  --color-cream-on-forest: #efe7d8;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Literata Variable', Georgia, 'Times New Roman', serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --text-step--1: clamp(0.84rem, 0.8rem + 0.18vw, 0.94rem);
+  --text-step-0: clamp(1rem, 0.96rem + 0.22vw, 1.13rem);
+  --text-step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --text-step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.95rem);
+  --text-step-3: clamp(1.8rem, 1.5rem + 1.5vw, 2.8rem);
+  --text-step-4: clamp(2.4rem, 1.8rem + 3vw, 4.4rem);
+  --text-step-5: clamp(2.9rem, 1.6rem + 6.2vw, 7.6rem);
+}
+
+:root {
+  --header-h: 4.25rem;
+  --gutter: clamp(1rem, 0.6rem + 2.4vw, 3rem);
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 26px;
+  --shadow-lift: 0 1px 0 rgb(30 59 47 / 0.06), 0 18px 40px -22px rgb(30 59 47 / 0.45);
+  --z-header: 40;
+  --z-panel: 60;
+  --z-intro: 80;
+}
+
+@layer base {
+  /* ---------- Základ ---------- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-forest);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-gutter: stable;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-step-0);
+    line-height: 1.7;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Jemné papierové zrno cez celú stránku (fixné, nekončí v polovici sekcie) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .23 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-oak-light);
+    color: var(--color-forest-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oak);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-forest :focus-visible {
+    outline-color: var(--color-oak-light);
+  }
+
+  .noscript {
+    padding: 2rem;
+    font-family: Georgia, serif;
+  }
+
+}
+
+@layer components {
+  /* ---------- Pomocné triedy ---------- */
+  .wrap {
+    width: min(100% - 2 * var(--gutter), 76rem);
+    margin-inline: auto;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Podčiarknutie odkazu, ktoré sa „dokreslí“ */
+  .link-draw {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.35s var(--ease-out-soft);
+  }
+
+  @media (hover: hover) {
+    .link-draw:hover {
+      background-size: 0% 1px;
+      background-position: 100% 100%;
+    }
+  }
+
+}
+
+/* Kurzor v ukážkach – jemné kliknutie */
+@keyframes click-ring {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

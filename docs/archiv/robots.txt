@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# [DOPLNIŤ: URL] – nahraď SITE_URL skutočnou adresou webu
+Sitemap: SITE_URL/sitemap.xml

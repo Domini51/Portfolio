@@ -1,5 +1,5 @@
 import { Check, Copy, Mail, Phone } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { contact } from '../../data/contact'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -32,20 +32,20 @@ function CopyEmail() {
         className="relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full bg-cream-on-forest/10 px-4 font-display text-[0.92rem] font-semibold ring-1 ring-inset ring-cream-on-forest/20 transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-cream-on-forest/15 active:scale-95"
       >
         <span className="relative grid size-4 place-items-center">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             {state === 'copied' ? (
-              <motion.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
+              <m.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
                 <Check className="size-4 text-oak-light" strokeWidth={2.4} aria-hidden="true" />
-              </motion.span>
+              </m.span>
             ) : (
-              <motion.span key="copy" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ duration: 0.2 }}>
+              <m.span key="copy" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ duration: 0.2 }}>
                 <Copy className="size-4" strokeWidth={1.9} aria-hidden="true" />
-              </motion.span>
+              </m.span>
             )}
           </AnimatePresence>
         </span>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.span
+          <m.span
             key={state === 'copied' ? 'copied' : 'copy'}
             initial={{ y: 14, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -53,7 +53,7 @@ function CopyEmail() {
             transition={{ duration: 0.22, ease: EASE }}
           >
             {state === 'copied' ? t(ui.contact.copied) : t(ui.contact.copy)}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </button>
       <p className="mt-2 min-h-[1.25rem] text-[0.85rem] text-oak-light" role="status">
@@ -64,21 +64,22 @@ function CopyEmail() {
 }
 
 type Field = 'name' | 'email' | 'message'
+type ErrKey = 'errName' | 'errEmail' | 'errMessage'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 function ContactForm() {
   const { t } = useLang()
   const uid = useId()
   const [values, setValues] = useState<Record<Field, string>>({ name: '', email: '', message: '' })
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+  const [errors, setErrors] = useState<Partial<Record<Field, ErrKey>>>({})
   const [sent, setSent] = useState(false)
   const refs = { name: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null), message: useRef<HTMLTextAreaElement>(null) }
 
   const validate = (v: Record<Field, string>) => {
-    const e: Partial<Record<Field, string>> = {}
-    if (v.name.trim().length < 2) e.name = t(ui.contact.form.errName)
-    if (!EMAIL_RE.test(v.email.trim())) e.email = t(ui.contact.form.errEmail)
-    if (v.message.trim().length < 10) e.message = t(ui.contact.form.errMessage)
+    const e: Partial<Record<Field, ErrKey>> = {}
+    if (v.name.trim().length < 2) e.name = 'errName'
+    if (!EMAIL_RE.test(v.email.trim())) e.email = 'errEmail'
+    if (v.message.trim().length < 10) e.message = 'errMessage'
     return e
   }
 
@@ -119,7 +120,7 @@ function ContactForm() {
 
       <AnimatePresence>
         {hasErrors && (
-          <motion.p
+          <m.p
             role="alert"
             className="mt-4 rounded-lg bg-[#b4532a]/10 px-3 py-2 text-[0.92rem] font-medium text-[#8a3c1c]"
             initial={{ opacity: 0, y: -6 }}
@@ -127,7 +128,7 @@ function ContactForm() {
             exit={{ opacity: 0 }}
           >
             {t(ui.contact.form.errSummary)}
-          </motion.p>
+          </m.p>
         )}
       </AnimatePresence>
 
@@ -152,7 +153,7 @@ function ContactForm() {
               aria-describedby={errors[f] ? `${uid}-${f}-err` : undefined}
               className={fieldCls(f)}
             />
-            <FieldError id={`${uid}-${f}-err`} text={errors[f]} />
+            <FieldError id={`${uid}-${f}-err`} errKey={errors[f]} />
           </div>
         ))}
       </div>
@@ -174,7 +175,7 @@ function ContactForm() {
           aria-describedby={errors.message ? `${uid}-message-err` : undefined}
           className={`${fieldCls('message')} resize-y`}
         />
-        <FieldError id={`${uid}-message-err`} text={errors.message} />
+        <FieldError id={`${uid}-message-err`} errKey={errors.message} />
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -188,7 +189,7 @@ function ContactForm() {
       <div aria-live="polite">
         <AnimatePresence>
           {sent && (
-            <motion.p
+            <m.p
               className="mt-5 flex items-start gap-2 rounded-lg bg-forest/8 px-3 py-2.5 text-[0.92rem] leading-snug"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -197,7 +198,7 @@ function ContactForm() {
             >
               <Check className="mt-0.5 size-4 shrink-0 text-forest" strokeWidth={2.4} aria-hidden="true" />
               {t(ui.contact.form.success)}
-            </motion.p>
+            </m.p>
           )}
         </AnimatePresence>
       </div>
@@ -205,11 +206,13 @@ function ContactForm() {
   )
 }
 
-function FieldError({ id, text }: { id: string; text?: string }) {
+function FieldError({ id, errKey }: { id: string; errKey?: ErrKey }) {
+  const { t } = useLang()
+  const text = errKey ? t(ui.contact.form[errKey]) : undefined
   return (
     <AnimatePresence initial={false}>
       {text && (
-        <motion.p
+        <m.p
           id={id}
           className="mt-1.5 flex items-center gap-1.5 text-[0.88rem] font-medium text-[#8a3c1c]"
           initial={{ opacity: 0, y: -4 }}
@@ -220,7 +223,7 @@ function FieldError({ id, text }: { id: string; text?: string }) {
             !
           </span>
           {text}
-        </motion.p>
+        </m.p>
       )}
     </AnimatePresence>
   )
@@ -229,8 +232,8 @@ function FieldError({ id, text }: { id: string; text?: string }) {
 export function Contact() {
   const { t } = useLang()
   return (
-    <section id="kontakt" aria-labelledby="contact-title" className="on-forest relative overflow-hidden bg-forest py-24 text-cream-on-forest sm:py-32">
-      <motion.span
+    <section id="kontakt" tabIndex={-1} aria-labelledby="contact-title" className="outline-none on-forest relative overflow-hidden bg-forest py-24 text-cream-on-forest sm:py-32">
+      <m.span
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full border border-cream-on-forest/10"
         initial={{ scale: 0.6, opacity: 0 }}
@@ -238,7 +241,7 @@ export function Contact() {
         viewport={{ once: true }}
         transition={{ duration: 1.4, ease: EASE }}
       />
-      <motion.span
+      <m.span
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 -top-20 size-[22rem] rounded-full border border-cream-on-forest/10"
         initial={{ scale: 0.6, opacity: 0 }}
@@ -291,6 +294,13 @@ export function Contact() {
             <ul className="mt-3 flex flex-wrap gap-3">
               {contact.socials.map((s) => (
                 <li key={s.id}>
+                  {!s.url ? (
+                    <span className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-dashed border-cream-on-forest/30 px-4 font-display text-[0.95rem] font-semibold text-cream-on-forest/70">
+                      <BrandIcon name={s.id} className="size-5" />
+                      {s.name}
+                      <span>{t(ui.contact.soon)}</span>
+                    </span>
+                  ) : (
                   <a
                     href={s.url}
                     target="_blank" rel="noopener noreferrer"
@@ -300,6 +310,7 @@ export function Contact() {
                     {s.name}
                     <span className="text-cream-on-forest/70">{s.handle}</span>
                   </a>
+                  )}
                 </li>
               ))}
             </ul>

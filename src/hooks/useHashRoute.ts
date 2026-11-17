@@ -19,7 +19,8 @@ export function useProjectRoute() {
   useEffect(() => {
     const onHash = () => {
       const next = readSlug()
-      if (!next) pushedByApp.current = false
+      // Projekt otvorený odkazom (napr. z časovej osi) má tiež záznam v histórii → zatvára sa cez Späť
+      pushedByApp.current = !!next
       setSlug(next)
     }
     window.addEventListener('hashchange', onHash)

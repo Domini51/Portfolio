@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m, useReducedMotion, type Variants } from 'motion/react'
 import { EASE } from '../ui/Reveal'
 
 /**
@@ -25,7 +25,7 @@ export function WebVisual() {
         <span className="size-[1.6%] min-h-1 min-w-1 rounded-full bg-forest/25" />
       </div>
       {blocks.map((b, i) => (
-        <motion.span
+        <m.span
           key={i}
           className={`absolute rounded-[3px] ${b.cls}`}
           variants={{
@@ -43,19 +43,26 @@ export function WebVisual() {
   )
 }
 
+/** Pri obmedzenom pohybe ostávajú ilustrácie v pokoji (žiadne nekonečné slučky). */
+const still = (v: Variants, reduce: boolean | null): Variants => (reduce ? { rest: v.rest!, hover: v.rest! } : v)
+
 export function JarvisVisual() {
+  const reduce = useReducedMotion()
   const bars = Array.from({ length: 28 })
   return (
     <div className="relative grid aspect-[16/10] w-full place-items-center overflow-hidden">
       {[0, 1, 2].map((i) => (
-        <motion.span
+        <m.span
           key={i}
           className="absolute aspect-square rounded-full border border-cream-on-forest/25"
           style={{ width: `${34 + i * 20}%` }}
-          variants={{
-            rest: { scale: 1, opacity: 1 },
-            hover: { scale: [1, 1.08, 1], opacity: [1, 0.5, 1], transition: { duration: 1.2, delay: i * 0.12, repeat: Infinity } },
-          }}
+          variants={still(
+            {
+              rest: { scale: 1, opacity: 1 },
+              hover: { scale: [1, 1.08, 1], opacity: [1, 0.5, 1], transition: { duration: 1.2, delay: i * 0.12, repeat: Infinity } },
+            },
+            reduce,
+          )}
         />
       ))}
       <div className="absolute aspect-square w-[34%]">
@@ -65,28 +72,32 @@ export function JarvisVisual() {
             className="absolute left-1/2 top-1/2 h-1/2 w-px origin-top"
             style={{ transform: `rotate(${(360 / bars.length) * i}deg)` }}
           >
-            <motion.span
+            <m.span
               className="absolute left-0 top-[78%] h-[22%] w-[2px] origin-top rounded-full bg-oak-light"
-              variants={{
-                rest: { scaleY: 0.35 },
-                hover: {
-                  scaleY: [0.35, 1, 0.5, 0.9, 0.35],
-                  transition: { duration: 1.1, repeat: Infinity, delay: (i % 7) * 0.08 },
+              variants={still(
+                {
+                  rest: { scaleY: 0.35 },
+                  hover: {
+                    scaleY: [0.35, 1, 0.5, 0.9, 0.35],
+                    transition: { duration: 1.1, repeat: Infinity, delay: (i % 7) * 0.08 },
+                  },
                 },
-              }}
+                reduce,
+              )}
             />
           </span>
         ))}
       </div>
-      <motion.span
+      <m.span
         className="relative aspect-square w-[16%] rounded-full bg-cream-on-forest shadow-[0_0_0_6px_rgb(239_231_216/0.08)]"
-        variants={{ rest: { scale: 1 }, hover: { scale: [1, 0.9, 1], transition: { duration: 1.1, repeat: Infinity } } }}
+        variants={still({ rest: { scale: 1 }, hover: { scale: [1, 0.9, 1], transition: { duration: 1.1, repeat: Infinity } } }, reduce)}
       />
     </div>
   )
 }
 
 export function ViceCityVisual() {
+  const reduce = useReducedMotion()
   const phones = [
     { rot: -10, x: -46, label: 'TikTok' },
     { rot: 0, x: 0, label: 'Shorts' },
@@ -95,7 +106,7 @@ export function ViceCityVisual() {
   return (
     <div className="relative grid aspect-[16/10] w-full place-items-center overflow-hidden">
       {phones.map((p, i) => (
-        <motion.div
+        <m.div
           key={p.label}
           className="absolute aspect-[9/16] w-[24%] overflow-hidden rounded-[12%/7%] bg-forest p-[3%] shadow-[0_14px_30px_-16px_rgb(30_59_47/0.6)]"
           style={{ zIndex: i === 1 ? 2 : 1 }}
@@ -105,14 +116,14 @@ export function ViceCityVisual() {
           }}
         >
           <div className="relative size-full overflow-hidden rounded-[10%/6%] bg-forest-2">
-            <motion.span
+            <m.span
               className="absolute inset-x-[12%] bottom-[18%] h-[6%] origin-left rounded-full bg-oak-light"
-              variants={{ rest: { scaleX: 0.55 }, hover: { scaleX: [0.2, 1], transition: { duration: 1.4, repeat: Infinity, delay: i * 0.2 } } }}
+              variants={still({ rest: { scaleX: 0.55 }, hover: { scaleX: [0.2, 1], transition: { duration: 1.4, repeat: Infinity, delay: i * 0.2 } } }, reduce)}
             />
             <span className="absolute inset-x-[12%] bottom-[30%] h-[4%] rounded-full bg-cream-on-forest/40" />
             <span className="absolute left-1/2 top-[38%] size-[22%] -translate-x-1/2 rounded-full border-2 border-cream-on-forest/60" />
           </div>
-        </motion.div>
+        </m.div>
       ))}
     </div>
   )

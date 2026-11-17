@@ -1,5 +1,5 @@
 import { Cloud, Code2, Languages, Monitor, Network, Workflow } from 'lucide-react'
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { about, skillGroups, type SkillGroup } from '../../data/skills'
 import { useLang } from '../../i18n/LanguageProvider'
 import { ui } from '../../i18n/strings'
@@ -19,7 +19,7 @@ const ICONS: Record<SkillGroup['icon'], typeof Code2> = {
 function PhotoPlaceholder() {
   const { t } = useLang()
   return (
-    <motion.div
+    <m.div
       role="img"
       aria-label={t(ui.about.photoAlt)}
       className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-l)] bg-paper-2 ring-1 ring-inset ring-forest/10"
@@ -35,7 +35,7 @@ function PhotoPlaceholder() {
       <span className="absolute inset-x-6 top-1/2 h-px bg-oak/25" aria-hidden="true" />
       <span className="absolute inset-y-6 left-1/2 w-px bg-oak/25" aria-hidden="true" />
       <span className="absolute inset-5 rounded-[18px] border border-dashed border-forest/15" aria-hidden="true" />
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -86,7 +86,7 @@ export function About() {
                       {g.items.map((item, i) => {
                         const label = typeof item === 'string' ? item : t(item)
                         return (
-                          <motion.li
+                          <m.li
                             key={label}
                             className="rounded-md bg-paper px-2.5 py-1.5 font-display text-[0.85rem] font-medium leading-none ring-1 ring-inset ring-forest/10"
                             initial={{ opacity: 0, scale: 0.8 }}
@@ -96,7 +96,7 @@ export function About() {
                             whileHover={{ y: -2 }}
                           >
                             {label}
-                          </motion.li>
+                          </m.li>
                         )
                       })}
                     </ul>

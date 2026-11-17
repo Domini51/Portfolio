@@ -1,31 +1,18 @@
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { animate, m, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLang } from '../../i18n/LanguageProvider'
 import { ui } from '../../i18n/strings'
 import { CursorGlyph } from '../ui/Cursor'
+import { INTRO_KEY } from './introState'
 
 const NAME = 'Dominik Škorvánek'
-export const INTRO_KEY = 'ds-intro-seen'
-
-export function shouldPlayIntro() {
-  // ?intro=0 – úvod sa preskočí (na testy a pri zdieľaní odkazu)
-  if (new URLSearchParams(window.location.search).get('intro') === '0') return false
-  try {
-    if (sessionStorage.getItem(INTRO_KEY)) return false
-  } catch {
-    return false
-  }
-  // Pri otvorení konkrétneho projektu (#jarvis…) úvod nezdržiava.
-  return !['#weby', '#jarvis', '#vice-city'].includes(window.location.hash)
-}
-
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /**
  * Úvod – variant „Kurzor“: kurzor s menovkou napíše meno, ťahom označí plochu
  * a z výberu sa odkryje stránka. Celkovo ~2 s, raz za reláciu, dá sa preskočiť.
  */
-export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () => void }) {
+export default function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () => void }) {
   const { t } = useLang()
   const reduce = useReducedMotion()
   const textRef = useRef<HTMLSpanElement>(null)
@@ -117,7 +104,7 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
   }, [reduce, finish, x, y, selX, selY])
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[var(--z-intro)] overflow-hidden bg-paper"
       initial={{ opacity: 1 }}
       animate={leaving ? { opacity: 0 } : { opacity: 1 }}
@@ -125,7 +112,7 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
       onAnimationComplete={() => leaving && onDone()}
     >
       <div className="wrap flex h-full items-center" aria-hidden="true">
-        <motion.p
+        <m.p
           className="font-display text-step-5 font-bold leading-[0.95] tracking-[-0.04em] text-forest"
           animate={leaving ? { scale: 1.04, opacity: 0 } : { scale: 1, opacity: 1 }}
           transition={{ duration: 0.4 }}
@@ -138,12 +125,12 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
               <span className="ml-1 inline-block h-[0.82em] w-[0.06em] translate-y-[0.08em] bg-oak align-baseline [animation:caret_0.9s_steps(1)_infinite]" />
             </span>
           </span>
-        </motion.p>
+        </m.p>
       </div>
 
       {selecting && (
         <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
-          <motion.rect
+          <m.rect
             x={selX}
             y={selY}
             width={selW}
@@ -158,9 +145,9 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
       )}
 
       {!reduce && (
-        <motion.div className="pointer-events-none absolute left-0 top-0" style={{ x, y }} aria-hidden="true">
+        <m.div className="pointer-events-none absolute left-0 top-0" style={{ x, y }} aria-hidden="true">
           <CursorGlyph label="Dominik" color="#1E3B2F" pressed={pressed} />
-        </motion.div>
+        </m.div>
       )}
 
       <button
@@ -170,6 +157,6 @@ export function Intro({ onReveal, onDone }: { onReveal: () => void; onDone: () =
       >
         {t(ui.introSkip)}
       </button>
-    </motion.div>
+    </m.div>
   )
 }

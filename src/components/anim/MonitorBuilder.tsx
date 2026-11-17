@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion, type Variants } from 'motion/react'
+import { m, useInView, useReducedMotion, type Variants } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { CursorGlyph } from '../ui/Cursor'
 
@@ -129,58 +129,58 @@ export function MonitorBuilder({ label, doneLabel }: { label: string; doneLabel:
       <div className="rounded-[clamp(10px,2vw,22px)] bg-forest-ink p-[clamp(6px,1.4vw,16px)] shadow-[0_40px_80px_-40px_rgb(22_41_31/0.7)]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[clamp(4px,0.8vw,8px)] bg-white" aria-hidden="true">
           {/* pozadie hera – Jarvis ho „zafarbí“ */}
-          <motion.div
+          <m.div
             className="absolute inset-x-0 top-[10%] h-[52%] origin-left bg-[#F3EDE2]"
             initial={false}
             animate={{ scaleX: tinted ? 1 : 0, opacity: tinted ? 1 : 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           />
           {/* navigácia */}
-          <motion.div
+          <m.div
             className="absolute inset-x-0 top-0 h-[10%] origin-left border-b border-black/5"
             variants={drawX}
             initial={false}
             animate={st('nav')}
             style={{ backgroundColor: tinted ? '#1E3B2F' : '#ffffff', transition: 'background-color .6s' }}
           />
-          <motion.div
+          <m.div
             className="absolute left-[4%] top-[3%] h-[4%] w-[9%] rounded-[3px] bg-oak"
             variants={pop}
             initial={false}
             animate={st('logo')}
           />
-          <motion.div className="absolute right-[4%] top-[3.6%] flex h-[3%] w-[34%] items-stretch gap-[6%]" variants={pop} initial={false} animate={st('links')}>
+          <m.div className="absolute right-[4%] top-[3.6%] flex h-[3%] w-[34%] items-stretch gap-[6%]" variants={pop} initial={false} animate={st('links')}>
             {[0, 1, 2].map((i) => (
               <span key={i} className="flex-1 rounded-full" style={{ backgroundColor: tinted ? '#EFE7D8' : '#c9c2b4', transition: 'background-color .6s' }} />
             ))}
             <span className="flex-[1.3] rounded-full bg-oak" />
-          </motion.div>
+          </m.div>
           {/* nadpis hera */}
-          <motion.div className="absolute left-[6%] top-[19%] w-[44%] space-y-[4%]" initial={false} animate={st('title')} variants={{ out: {}, in: { transition: { staggerChildren: 0.12 } } }}>
-            <motion.span variants={drawX} className="block origin-left rounded-[3px] bg-forest" style={{ height: 'clamp(6px, 2.4vw, 22px)' }} />
-            <motion.span variants={drawX} className="block w-[72%] origin-left rounded-[3px] bg-forest" style={{ height: 'clamp(6px, 2.4vw, 22px)' }} />
-          </motion.div>
+          <m.div className="absolute left-[6%] top-[19%] w-[44%] space-y-[4%]" initial={false} animate={st('title')} variants={{ out: {}, in: { transition: { staggerChildren: 0.12 } } }}>
+            <m.span variants={drawX} className="block origin-left rounded-[3px] bg-forest" style={{ height: 'clamp(6px, 2.4vw, 22px)' }} />
+            <m.span variants={drawX} className="block w-[72%] origin-left rounded-[3px] bg-forest" style={{ height: 'clamp(6px, 2.4vw, 22px)' }} />
+          </m.div>
           {/* text hera */}
-          <motion.div className="absolute left-[6%] top-[38%] w-[40%] space-y-[3%]" initial={false} animate={st('text')} variants={{ out: {}, in: { transition: { staggerChildren: 0.08 } } }}>
+          <m.div className="absolute left-[6%] top-[38%] w-[40%] space-y-[3%]" initial={false} animate={st('text')} variants={{ out: {}, in: { transition: { staggerChildren: 0.08 } } }}>
             {[100, 92, 64].map((w) => (
-              <motion.span key={w} variants={drawX} className="block origin-left rounded-full bg-forest/25" style={{ width: `${w}%`, height: 'clamp(2px, 0.6vw, 6px)' }} />
+              <m.span key={w} variants={drawX} className="block origin-left rounded-full bg-forest/25" style={{ width: `${w}%`, height: 'clamp(2px, 0.6vw, 6px)' }} />
             ))}
-          </motion.div>
+          </m.div>
           {/* tlačidlo */}
-          <motion.div className="absolute left-[6%] top-[50.5%] h-[7%] w-[15%] rounded-full bg-forest" variants={pop} initial={false} animate={st('cta')}>
+          <m.div className="absolute left-[6%] top-[50.5%] h-[7%] w-[15%] rounded-full bg-forest" variants={pop} initial={false} animate={st('cta')}>
             <span className="absolute inset-x-[22%] top-1/2 h-[14%] -translate-y-1/2 rounded-full bg-paper/80" />
-          </motion.div>
+          </m.div>
           {/* obrázok hera */}
-          <motion.div className="absolute right-[6%] top-[17%] h-[38%] w-[38%] overflow-hidden rounded-[6px] bg-oak-light" variants={pop} initial={false} animate={st('heroImg')}>
+          <m.div className="absolute right-[6%] top-[17%] h-[38%] w-[38%] overflow-hidden rounded-[6px] bg-oak-light" variants={pop} initial={false} animate={st('heroImg')}>
             <span className="absolute right-[16%] top-[18%] aspect-square w-[16%] rounded-full bg-oak" />
             <span className="absolute -bottom-[30%] left-[-10%] h-[80%] w-[70%] rotate-[38deg] rounded-[10px] bg-forest-2" />
             <span className="absolute -bottom-[40%] right-[-12%] h-[80%] w-[70%] -rotate-[34deg] rounded-[10px] bg-forest" />
-          </motion.div>
+          </m.div>
           {/* karty */}
-          <motion.div className="absolute inset-x-[6%] top-[66%] grid h-[27%] grid-cols-3 gap-[3%]" initial={false} animate={st('cards')} variants={{ out: {}, in: { transition: { staggerChildren: 0.1 } } }}>
+          <m.div className="absolute inset-x-[6%] top-[66%] grid h-[27%] grid-cols-3 gap-[3%]" initial={false} animate={st('cards')} variants={{ out: {}, in: { transition: { staggerChildren: 0.1 } } }}>
             {[0, 1, 2].map((i) => (
-              <motion.div key={i} variants={pop} className="relative overflow-hidden rounded-[5px] bg-[#f6f2ea] ring-1 ring-black/5">
-                <motion.span
+              <m.div key={i} variants={pop} className="relative overflow-hidden rounded-[5px] bg-[#f6f2ea] ring-1 ring-black/5">
+                <m.span
                   className="absolute inset-x-0 top-0 h-[55%] origin-top"
                   initial={false}
                   animate={{ scaleY: has('cardImgs') ? 1 : 0 }}
@@ -189,11 +189,11 @@ export function MonitorBuilder({ label, doneLabel }: { label: string; doneLabel:
                 />
                 <span className="absolute bottom-[26%] left-[10%] h-[7%] w-[60%] rounded-full bg-forest/50" />
                 <span className="absolute bottom-[12%] left-[10%] h-[6%] w-[40%] rounded-full bg-forest/20" />
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
           {/* hotovo */}
-          <motion.div
+          <m.div
             className="absolute bottom-[4%] right-[4%] flex items-center gap-1.5 rounded-full bg-forest px-[1.6%] py-[0.8%] font-display font-semibold text-paper shadow-lg"
             style={{ fontSize: 'clamp(8px, 1.3vw, 13px)' }}
             initial={false}
@@ -204,12 +204,12 @@ export function MonitorBuilder({ label, doneLabel }: { label: string; doneLabel:
               <path d="m3.5 8.5 3 3 6-7" />
             </svg>
             {doneLabel}
-          </motion.div>
+          </m.div>
 
           {/* kurzory – obal má rozmer obrazovky, takže posun v % = % obrazovky */}
           {!reduce &&
             (Object.keys(CURSORS) as CursorId[]).map((id) => (
-              <motion.div
+              <m.div
                 key={id}
                 className="pointer-events-none absolute inset-0"
                 initial={false}
@@ -220,7 +220,7 @@ export function MonitorBuilder({ label, doneLabel }: { label: string; doneLabel:
                 }}
               >
                 <CursorGlyph label={CURSORS[id].label} color={CURSORS[id].color} pressed={pressed.has(id)} size={small ? 'sm' : 'md'} />
-              </motion.div>
+              </m.div>
             ))}
         </div>
       </div>

@@ -1,5 +1,5 @@
-import { motion } from 'motion/react'
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { m, useIsPresent } from 'motion/react'
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { projectCards, type ProjectSlug } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -17,12 +17,26 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
   const dark = card.tone === 'forest'
   const closeRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const isPresent = useIsPresent()
+  const presentRef = useRef(isPresent)
+  presentRef.current = isPresent
+  /** undefined = ešte sa nezatvára, null = späť na kartu, string = id sekcie, kam ísť */
+  const closingTo = useRef<string | null | undefined>(undefined)
+
+  const close = useCallback(
+    (then?: string) => {
+      if (closingTo.current !== undefined || !presentRef.current) return
+      closingTo.current = then ?? null
+      onClose(then)
+    },
+    [onClose],
+  )
 
   useEffect(() => {
     const returnTo = document.getElementById(`card-${slug}`)
     const t = setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 50)
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') close()
       if (e.key === 'Tab' && panelRef.current) {
         // fokus ostáva v paneli
         const focusables = panelRef.current.querySelectorAll<HTMLElement>(
@@ -44,31 +58,32 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
     return () => {
       clearTimeout(t)
       window.removeEventListener('keydown', onKey)
-      returnTo?.focus({ preventScroll: true })
+      const target = closingTo.current ? document.getElementById(closingTo.current) : returnTo
+      target?.focus({ preventScroll: true })
     }
-  }, [slug, onClose])
+  }, [slug, close])
 
-  const goContact = () => onClose('kontakt')
+  const goContact = () => close('kontakt')
 
   return createPortal(
     <div className="fixed inset-0 z-[var(--z-panel)]" role="dialog" aria-modal="true" aria-labelledby="panel-title">
-      <motion.div
+      <m.div
         className="absolute inset-0 bg-forest-ink/45 backdrop-blur-[2px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.4 }}
-        onClick={() => onClose()}
+        onClick={() => close()}
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 md:inset-3 lg:inset-5">
-        <motion.div
+        <m.div
           layoutId={`card-bg-${slug}`}
           className="absolute inset-0"
           style={{ backgroundColor: toneBg(slug), borderRadius: 26 }}
           transition={{ duration: 0.6, ease: EASE }}
         />
-        <motion.div
+        <m.div
           ref={panelRef}
           className={`pointer-events-auto absolute inset-0 overflow-y-auto overscroll-contain rounded-[26px] ${dark ? 'on-forest text-cream-on-forest' : 'text-forest'}`}
           initial={{ opacity: 0 }}
@@ -82,7 +97,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-[var(--gutter)]">
               <button
                 type="button"
-                onClick={() => onClose()}
+                onClick={() => close()}
                 className="group inline-flex min-h-11 items-center gap-2 rounded-full pr-3 font-display text-[0.95rem] font-semibold"
               >
                 <span
@@ -98,7 +113,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
               <button
                 ref={closeRef}
                 type="button"
-                onClick={() => onClose()}
+                onClick={() => close()}
                 aria-label={t(ui.projects.close)}
                 className={`grid size-11 place-items-center rounded-full ring-1 ring-inset transition-transform duration-300 hover:rotate-90 ${dark ? 'ring-cream-on-forest/30' : 'ring-forest/20'}`}
               >
@@ -110,7 +125,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
           </div>
 
           <div className="mx-auto max-w-6xl px-[var(--gutter)] pb-20 pt-10 sm:pt-14">
-            <motion.h2
+            <m.h2
               id="panel-title"
               className="font-display text-step-4 font-bold tracking-[-0.035em]"
               initial={{ opacity: 0, y: 24 }}
@@ -118,14 +133,14 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
               transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}
             >
               {t(card.title)}
-            </motion.h2>
+            </m.h2>
             <Suspense fallback={<div className="min-h-[60vh]" />}>
               {slug === 'weby' && <WebDetail onContact={goContact} />}
               {slug === 'jarvis' && <JarvisDetail />}
               {slug === 'vice-city' && <ViceCityDetail />}
             </Suspense>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </div>,
     document.body,

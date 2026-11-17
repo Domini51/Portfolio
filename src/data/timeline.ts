@@ -1,5 +1,5 @@
 import type { L } from '../i18n/LanguageProvider'
-import { isLaunched } from './projects'
+import { isLaunched, viceCity } from './projects'
 
 /**
  * ČASOVÁ OS – životopis aj plány v jednom.
@@ -85,8 +85,8 @@ export const timeline: TimelineItem[] = [
     id: 'vice-city',
     year: '2026',
     title: vcmLaunched
-      ? { sk: 'Vice City Moments – spustené 19. 11. 2026', en: 'Vice City Moments – launched 19 Nov 2026' }
-      : { sk: 'Vice City Moments – spustenie 19. 11. 2026', en: 'Vice City Moments – launching 19 Nov 2026' },
+      ? { sk: `Vice City Moments – spustené ${viceCity.launchLabel.sk}`, en: `Vice City Moments – launched ${viceCity.launchLabel.en}` }
+      : { sk: `Vice City Moments – spustenie ${viceCity.launchLabel.sk}`, en: `Vice City Moments – launching ${viceCity.launchLabel.en}` },
     text: {
       sk: 'Automatické klipy zo streamov GTA 6 na TikTok, YouTube Shorts a Instagram Reels.',
       en: 'Automatic clips from GTA 6 streams for TikTok, YouTube Shorts and Instagram Reels.',

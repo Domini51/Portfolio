@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 
 /** Kurzor so šípkou a menovkou – používa ho úvod aj animácia monitora. */
 export function CursorGlyph({
@@ -17,7 +17,7 @@ export function CursorGlyph({
   const s = size === 'sm' ? 0.72 : 1
   return (
     <div className="pointer-events-none relative" style={{ transform: `scale(${s})`, transformOrigin: '0 0' }}>
-      <motion.svg
+      <m.svg
         width="22"
         height="24"
         viewBox="0 0 22 24"
@@ -33,7 +33,7 @@ export function CursorGlyph({
           strokeWidth="1.4"
           strokeLinejoin="round"
         />
-      </motion.svg>
+      </m.svg>
       <span
         className="absolute left-[18px] top-[20px] whitespace-nowrap rounded-[7px] rounded-tl-[2px] px-2 py-[3px] font-display text-[12px] font-semibold leading-none tracking-[0]"
         style={{ background: color, color: textColor }}

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { jarvis } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -30,8 +30,8 @@ export function ChatDemo({ onSpeaking }: { onSpeaking?: (state: 'thinking' | 'sp
     const timers: number[] = []
     let at = 400
     setShown(0)
-    messages.forEach((m, i) => {
-      if (m.who === 'jarvis') {
+    messages.forEach((msg, i) => {
+      if (msg.who === 'jarvis') {
         timers.push(window.setTimeout(() => {
           setTyping(true)
           onSpeaking?.('thinking')
@@ -42,10 +42,10 @@ export function ChatDemo({ onSpeaking }: { onSpeaking?: (state: 'thinking' | 'sp
         window.setTimeout(() => {
           setTyping(false)
           setShown(i + 1)
-          if (m.who === 'jarvis') onSpeaking?.('speaking')
+          if (msg.who === 'jarvis') onSpeaking?.('speaking')
         }, at),
       )
-      at += m.who === 'jarvis' ? 1800 : 1000
+      at += msg.who === 'jarvis' ? 1800 : 1000
     })
     timers.push(window.setTimeout(() => onSpeaking?.(null), at))
     timers.push(window.setTimeout(() => goTo((conv + 1) % jarvis.chat.length), at + 1600))
@@ -69,16 +69,16 @@ export function ChatDemo({ onSpeaking }: { onSpeaking?: (state: 'thinking' | 'sp
 
       <div className="relative h-[19rem] overflow-hidden" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={conv}
             className="absolute inset-0 flex flex-col justify-end gap-3 p-4 sm:p-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -16, transition: { duration: 0.3 } }}
           >
-            {messages.slice(0, shown).map((m, i) =>
-              m.who === 'action' ? (
-                <motion.p
+            {messages.slice(0, shown).map((msg, i) =>
+              msg.who === 'action' ? (
+                <m.p
                   key={i}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -88,44 +88,44 @@ export function ChatDemo({ onSpeaking }: { onSpeaking?: (state: 'thinking' | 'sp
                   <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="m3.5 8.5 3 3 6-7" />
                   </svg>
-                  {t(m.text)}
-                </motion.p>
+                  {t(msg.text)}
+                </m.p>
               ) : (
-                <motion.div
+                <m.div
                   key={i}
                   initial={{ opacity: 0, y: 14, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.4, ease: EASE }}
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.95rem] leading-snug ${
-                    m.who === 'me'
+                    msg.who === 'me'
                       ? 'self-end rounded-br-md bg-oak-light text-forest-ink'
                       : 'self-start rounded-bl-md bg-cream-on-forest/12 text-cream-on-forest'
                   }`}
-                  style={{ transformOrigin: m.who === 'me' ? '100% 100%' : '0% 100%' }}
+                  style={{ transformOrigin: msg.who === 'me' ? '100% 100%' : '0% 100%' }}
                 >
-                  <span className="sr-only">{m.who === 'me' ? t(ui.jarvis.you) : 'Jarvis'}: </span>
-                  {t(m.text)}
-                </motion.div>
+                  <span className="sr-only">{msg.who === 'me' ? t(ui.jarvis.you) : 'Jarvis'}: </span>
+                  {t(msg.text)}
+                </m.div>
               ),
             )}
             {typing && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="flex gap-1 self-start rounded-2xl rounded-bl-md bg-cream-on-forest/12 px-4 py-3"
                 aria-hidden="true"
               >
                 {[0, 1, 2].map((d) => (
-                  <motion.span
+                  <m.span
                     key={d}
                     className="size-1.5 rounded-full bg-cream-on-forest/70"
                     animate={{ y: [0, -4, 0] }}
                     transition={{ duration: 0.7, repeat: Infinity, delay: d * 0.12 }}
                   />
                 ))}
-              </motion.div>
+              </m.div>
             )}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

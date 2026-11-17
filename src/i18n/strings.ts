@@ -20,10 +20,11 @@ export const ui = {
     building: { sk: 'Čo práve staviam', en: 'What I’m building' },
     about: { sk: 'O mne', en: 'About' },
     contact: { sk: 'Kontakt', en: 'Contact' },
-    cta: { sk: 'Napíš mi', en: 'Write to me' },
+    cta: { sk: 'Napíš mi', en: 'Get in touch' },
     open: { sk: 'Otvoriť menu', en: 'Open menu' },
     close: { sk: 'Zavrieť menu', en: 'Close menu' },
-    home: { sk: 'Dominik Škorvánek – na začiatok', en: 'Dominik Škorvánek – back to top' },
+    main: { sk: 'Hlavná navigácia', en: 'Main navigation' },
+    mobile: { sk: 'Mobilná navigácia', en: 'Mobile navigation' },
     language: { sk: 'Jazyk', en: 'Language' },
   },
   hero: {
@@ -35,6 +36,8 @@ export const ui = {
     secondary: { sk: 'Pozri projekty', en: 'See my projects' },
     nowTitle: { sk: 'Teraz staviam', en: 'Building now' },
     nowLink: { sk: 'Celá časová os', en: 'Full timeline' },
+    nowPause: { sk: 'Zastaviť striedanie', en: 'Pause rotation' },
+    nowPlay: { sk: 'Spustiť striedanie', en: 'Resume rotation' },
   },
   projects: {
     title: { sk: 'Projekty', en: 'Projects' },
@@ -68,7 +71,7 @@ export const ui = {
       sk: 'Tu môže byť aj tvoj. Napíš mi, čo potrebuješ, a spolu vymyslíme, ako to postaviť.',
       en: 'Yours could be next. Tell me what you need and we’ll work out how to build it.',
     },
-    wantCta: { sk: 'Napíš mi', en: 'Write to me' },
+    wantCta: { sk: 'Napíš mi', en: 'Get in touch' },
   },
   jarvis: {
     orbLabel: { sk: 'Jarvis – stav asistenta', en: 'Jarvis – assistant state' },
@@ -95,6 +98,8 @@ export const ui = {
     pipelineTitle: { sk: 'Ako to funguje', en: 'How it works' },
     channels: { sk: 'Kanály', en: 'Channels' },
     soon: { sk: 'čoskoro', en: 'coming soon' },
+    launches: { sk: 'Spúšťa sa s vydaním GTA 6 –', en: 'Launches with GTA 6 –' },
+    live: { sk: 'Beží od', en: 'Live since' },
     clipSoon: { sk: 'Ukážka klipu po spustení', en: 'Clip preview after launch' },
   },
   building: {

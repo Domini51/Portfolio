@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { websites, type Website } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
 import { ui } from '../../i18n/strings'
@@ -23,7 +23,7 @@ function ScreenshotFrame({ site }: { site: Website }) {
         // [DOPLNIŤ: screenshot] – ulož obrázok do /public/projects/ a vyplň `image` v projects.ts
         <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(30_59_47/0.035)_14px_15px)]">
           <div className="text-center">
-            <p className="font-display text-step-3 font-bold tracking-[-0.03em] text-forest/80">{t(site.name).split(' ')[0]}</p>
+            <p className="px-4 font-display text-step-2 font-bold tracking-[-0.03em] text-forest/80">{t(site.name)}</p>
             <p className="mt-1 font-display text-[0.85rem] font-medium text-moss">{t(ui.projects.previewSoon)}</p>
           </div>
         </div>
@@ -36,18 +36,18 @@ export default function WebDetail({ onContact }: { onContact: () => void }) {
   const { t } = useLang()
   return (
     <>
-      <motion.p
+      <m.p
         className="measure mt-5 text-step-1 leading-[1.55] text-forest/85"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}
       >
         {t(ui.web.lead)}
-      </motion.p>
+      </m.p>
 
-      <motion.div className="mt-12" initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}>
+      <m.div className="mt-12" initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}>
         <MonitorBuilder label={t(ui.web.monitorLabel)} doneLabel={t(ui.web.published)} />
-      </motion.div>
+      </m.div>
 
       <h3 className="mt-24 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.web.examples)}</h3>
 

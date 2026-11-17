@@ -1,4 +1,4 @@
-import { motion, type Variants } from 'motion/react'
+import { m, type Variants } from 'motion/react'
 import { Fragment, type ElementType, type ReactNode } from 'react'
 
 /** Spoločný rytmus animácií – rovnaké krivky a časy na celom webe. */
@@ -24,7 +24,7 @@ type RevealProps = {
 
 /** Jeden prvok, ktorý sa objaví pri scrollovaní (posun + priehľadnosť). */
 export function Reveal({ children, className, delay = 0, as = 'div' }: RevealProps) {
-  const Tag = motion[as] as ElementType
+  const Tag = m[as] as ElementType
   return (
     <Tag
       className={className}
@@ -47,7 +47,7 @@ export function Stagger({
   gap = 0.08,
   delay = 0,
 }: RevealProps & { gap?: number }) {
-  const Tag = motion[as] as ElementType
+  const Tag = m[as] as ElementType
   return (
     <Tag
       className={className}
@@ -62,7 +62,7 @@ export function Stagger({
 }
 
 export function StaggerItem({ children, className, as = 'div' }: RevealProps) {
-  const Tag = motion[as] as ElementType
+  const Tag = m[as] as ElementType
   return (
     <Tag className={className} variants={fadeUpItem}>
       {children}
@@ -84,7 +84,7 @@ export function AnimatedHeading({
   id?: string
   delay?: number
 }) {
-  const Tag = motion[as] as ElementType
+  const Tag = m[as] as ElementType
   const words = text.split(' ')
   return (
     <Tag
@@ -98,7 +98,7 @@ export function AnimatedHeading({
       {words.map((word, i) => (
         <Fragment key={`${word}-${i}`}>
           <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-            <motion.span
+            <m.span
               className="inline-block"
               variants={{
                 hidden: { y: '105%' },
@@ -106,7 +106,7 @@ export function AnimatedHeading({
               }}
             >
               {word}
-            </motion.span>
+            </m.span>
           </span>
           {i < words.length - 1 ? ' ' : null}
         </Fragment>

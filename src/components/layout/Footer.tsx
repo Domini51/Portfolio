@@ -8,7 +8,7 @@ export function Footer() {
   const { t } = useLang()
   const year = new Date().getFullYear()
   return (
-    <footer className="on-forest border-t border-cream-on-forest/10 bg-forest-ink py-14 text-cream-on-forest/85">
+    <footer id="pata" className="on-forest border-t border-cream-on-forest/10 bg-forest-ink py-14 text-cream-on-forest/85">
       <Reveal className="wrap grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] md:items-start">
         <div className="flex items-center gap-3">
           <Monogram className="size-10 text-[1.1rem]" />

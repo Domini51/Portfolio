@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
 export type OrbState = 'listening' | 'thinking' | 'speaking'
@@ -90,7 +90,7 @@ export function JarvisOrb({
       <AnimatePresence>
         {state === 'listening' &&
           [0, 1, 2].map((i) => (
-            <motion.span
+            <m.span
               key={i}
               aria-hidden="true"
               className="absolute inset-[22%] rounded-full border border-oak-light/40"
@@ -152,7 +152,7 @@ export function JarvisOrb({
 
       <div className="pointer-events-none absolute inset-x-0 bottom-[6%] text-center" aria-live="polite">
         <AnimatePresence mode="wait">
-          <motion.span
+          <m.span
             key={state}
             className="inline-block font-display text-[0.95rem] font-semibold text-cream-on-forest"
             initial={{ opacity: 0, y: 8 }}
@@ -161,7 +161,7 @@ export function JarvisOrb({
             transition={{ duration: 0.25 }}
           >
             {labels[state]}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </div>
     </div>

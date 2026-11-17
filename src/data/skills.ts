@@ -58,13 +58,13 @@ export const about = {
       en: 'What I enjoy most is building things that actually work and that people use – from web apps to my own AI assistant. I work with React and TypeScript, C#/.NET, Firebase and automation tools. I pick up new technologies fast, mostly by building something with them straight away.',
     },
     {
-      sk: 'Ak máte nápad, ktorý treba premeniť na fungujúci produkt, napíšte mi.',
+      sk: 'Ak máš nápad, ktorý treba premeniť na fungujúci produkt, napíš mi.',
       en: 'If you have an idea that needs to become a working product, get in touch.',
     },
   ] satisfies L[],
   achievements: [
     { value: 'Top 10', label: { sk: 'Hackathon 2024', en: 'Hackathon 2024' } },
     { value: 'Top 5', label: { sk: 'Hackathon 2025', en: 'Hackathon 2025' } },
-    { value: '2 roky', valueEn: '2 years', label: { sk: 'prax v Siemens a Kross', en: 'work placement at Siemens and Kross' } },
+    { value: '2 roky', valueEn: '2 years', label: { sk: 'prax v spoločnostiach Siemens a Kross', en: 'work placement at Siemens and Kross' } },
   ] as { value: string; valueEn?: string; label: L }[],
 }

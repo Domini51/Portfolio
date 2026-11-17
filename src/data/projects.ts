@@ -50,7 +50,8 @@ export const projectCards: ProjectCardData[] = [
       en: 'An automated system that finds the best moments in GTA 6 streams, cuts them into vertical clips and schedules them on social media.',
     },
     tags: ['ffmpeg', 'Metricool', '9:16'],
-    status: { sk: 'Spúšťa sa 19. 11. 2026', en: 'Launches 19 Nov 2026' },
+    // stav karty Vice City Moments sa skladá z dátumu spustenia (pozri Projects.tsx)
+    status: { sk: 'Spúšťa sa', en: 'Launches' },
     tone: 'oak',
   },
 ]
@@ -227,6 +228,7 @@ export const viceCity = {
   } satisfies L,
   /** Dátum spustenia – stav sa podľa neho prepína sám. */
   launchDate: '2026-11-19',
+  launchLabel: { sk: '19. 11. 2026', en: '19 Nov 2026' } satisfies L,
   pipeline: [
     { id: 'stream', title: { sk: 'Stream', en: 'Stream' }, text: { sk: 'Záznamy streamov GTA 6', en: 'GTA 6 stream recordings' } },
     { id: 'find', title: { sk: 'Nájde moment', en: 'Finds the moment' }, text: { sk: 'Vyberie najlepšie chvíle', en: 'Picks the best bits' } },

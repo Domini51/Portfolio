@@ -1,6 +1,6 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { isLaunched, projectCards, type ProjectCardData, type ProjectSlug } from '../../data/projects'
+import { isLaunched, projectCards, viceCity, type ProjectCardData, type ProjectSlug } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
 import { ui } from '../../i18n/strings'
 import { JarvisVisual, ViceCityVisual, WebVisual } from '../projects/CardVisuals'
@@ -29,18 +29,23 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
   const { t } = useLang()
   const tone = TONES[card.tone]
   const canHover = useCanHover()
-  const status = card.slug === 'vice-city' && isLaunched() ? { sk: 'Spustené', en: 'Live' } : card.status
+  const status =
+    card.slug === 'vice-city'
+      ? isLaunched()
+        ? { sk: `Beží od ${viceCity.launchLabel.sk}`, en: `Live since ${viceCity.launchLabel.en}` }
+        : { sk: `${card.status.sk} ${viceCity.launchLabel.sk}`, en: `${card.status.en} ${viceCity.launchLabel.en}` }
+      : card.status
   const Visual = card.slug === 'weby' ? WebVisual : card.slug === 'jarvis' ? JarvisVisual : ViceCityVisual
 
   return (
-    <motion.li
+    <m.li
       className={`h-full ${wide ? 'md:col-span-2 lg:col-span-1' : ''}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.75, ease: EASE, delay: index * 0.1 }}
     >
-      <motion.a
+      <m.a
         id={`card-${card.slug}`}
         href={`#${card.slug}`}
         onClick={(e) => {
@@ -55,15 +60,14 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
         whileInView={canHover ? undefined : 'hover'}
         viewport={{ amount: 0.6 }}
         whileTap={{ scale: 0.985 }}
-        aria-label={`${t(card.title)} – ${t(ui.projects.open)}`}
       >
-        <motion.span
+        <m.span
           layoutId={`card-bg-${card.slug}`}
           className="absolute inset-0 -z-10 shadow-[var(--shadow-lift)]"
           style={{ backgroundColor: tone.bg, borderRadius: 26 }}
           variants={{ rest: { y: 0 }, hover: { y: -6, transition: { duration: 0.4, ease: EASE } } }}
         />
-        <motion.div
+        <m.div
           className={wide ? 'md:grid md:grid-cols-2 md:items-center md:gap-8 lg:block' : undefined}
           variants={{ rest: { y: 0 }, hover: { y: -6, transition: { duration: 0.4, ease: EASE } } }}
         >
@@ -71,7 +75,7 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
           <div>
           <div className="mt-6 flex items-center justify-between gap-3">
             <span className={`font-display text-[0.85rem] font-semibold ${tone.sub}`}>{t(status)}</span>
-            <motion.span
+            <m.span
               aria-hidden="true"
               className={`grid size-10 place-items-center rounded-full ring-1 ring-inset ${tone.onDark ? 'ring-cream-on-forest/30' : 'ring-forest/20'}`}
               variants={{ rest: { rotate: 0, scale: 1 }, hover: { rotate: 45, scale: 1.08, transition: { duration: 0.4, ease: EASE } } }}
@@ -79,9 +83,12 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
               <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M8 3v10M3 8h10" />
               </svg>
-            </motion.span>
+            </m.span>
           </div>
-          <h3 className="mt-3 font-display text-step-2 font-bold tracking-[-0.025em]">{t(card.title)}</h3>
+          <h3 className="mt-3 font-display text-step-2 font-bold tracking-[-0.025em]">
+            {t(card.title)}
+            <span className="sr-only"> – {t(ui.projects.open)}</span>
+          </h3>
           <p className={`mt-3 text-[0.98rem] leading-relaxed ${tone.sub}`}>{t(card.summary)}</p>
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t(ui.projects.tech)}>
             {card.tags.map((tag) => (
@@ -91,9 +98,9 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
             ))}
           </ul>
           </div>
-        </motion.div>
-      </motion.a>
-    </motion.li>
+        </m.div>
+      </m.a>
+    </m.li>
   )
 }
 

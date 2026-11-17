@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useLang, type Lang } from '../../i18n/LanguageProvider'
 import { ui } from '../../i18n/strings'
@@ -57,7 +57,7 @@ function LangSwitch({ onDark = false }: { onDark?: boolean }) {
           }`}
         >
           {lang === l && (
-            <motion.span
+            <m.span
               layoutId="lang-pill"
               className="absolute inset-0 -z-10 rounded-full bg-forest"
               transition={{ type: 'spring', stiffness: 420, damping: 34 }}
@@ -93,18 +93,22 @@ export function Header({ hidden }: { hidden: boolean }) {
       }
     }
     const onResize = () => window.innerWidth >= 1024 && setMenuOpen(false)
+    // obsah pod menu nie je dosiahnuteľný klávesnicou ani čítačkou
+    const behind = ['obsah', 'pata', 'skip-link'].map((id) => document.getElementById(id))
+    behind.forEach((el) => el?.setAttribute('inert', ''))
     document.documentElement.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => {
       document.documentElement.style.overflow = ''
+      behind.forEach((el) => el?.removeAttribute('inert'))
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('resize', onResize)
     }
   }, [menuOpen])
 
   return (
-    <motion.header
+    <m.header
       initial={false}
       animate={{ y: hidden ? -90 : 0, opacity: hidden ? 0 : 1 }}
       transition={{ duration: 0.6, ease: EASE }}
@@ -122,7 +126,7 @@ export function Header({ hidden }: { hidden: boolean }) {
           <span className="sr-only font-display text-[1.02rem] font-semibold tracking-[-0.01em] sm:not-sr-only">Dominik Škorvánek</span>
         </a>
 
-        <nav aria-label="Hlavná navigácia" className="hidden lg:block">
+        <nav aria-label={t(ui.nav.main)} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV.map((item) => (
               <li key={item.id}>
@@ -134,7 +138,7 @@ export function Header({ hidden }: { hidden: boolean }) {
                   }`}
                 >
                   {active === item.id && (
-                    <motion.span
+                    <m.span
                       layoutId="nav-active"
                       className="absolute inset-x-3 bottom-1.5 h-[2px] rounded-full bg-oak"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
@@ -167,12 +171,12 @@ export function Header({ hidden }: { hidden: boolean }) {
             onClick={() => setMenuOpen((o) => !o)}
           >
             <span className="relative block h-3 w-5" aria-hidden="true">
-              <motion.span
+              <m.span
                 className="absolute left-0 top-0 h-[2px] w-5 rounded-full bg-forest"
                 animate={menuOpen ? { y: 5, rotate: 45 } : { y: 0, rotate: 0 }}
                 transition={{ duration: 0.35, ease: EASE }}
               />
-              <motion.span
+              <m.span
                 className="absolute bottom-0 left-0 h-[2px] w-5 rounded-full bg-forest"
                 animate={menuOpen ? { y: -5, rotate: -45 } : { y: 0, rotate: 0 }}
                 transition={{ duration: 0.35, ease: EASE }}
@@ -184,7 +188,7 @@ export function Header({ hidden }: { hidden: boolean }) {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-[-1] overflow-y-auto bg-paper lg:hidden"
             initial={{ opacity: 0, y: -12 }}
@@ -192,10 +196,10 @@ export function Header({ hidden }: { hidden: boolean }) {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: EASE }}
           >
-            <nav aria-label="Mobilná navigácia" className="wrap flex min-h-full flex-col gap-8 pb-10 pt-8">
+            <nav aria-label={t(ui.nav.mobile)} className="wrap flex min-h-full flex-col gap-8 pb-10 pt-8">
               <ul className="flex flex-col">
                 {NAV.map((item, i) => (
-                  <motion.li
+                  <m.li
                     key={item.id}
                     initial={{ opacity: 0, x: 24 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -209,10 +213,10 @@ export function Header({ hidden }: { hidden: boolean }) {
                     >
                       {t(item.label)}
                     </a>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
-              <motion.div
+              <m.div
                 className="mt-auto flex flex-wrap items-center justify-between gap-4"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -226,11 +230,11 @@ export function Header({ hidden }: { hidden: boolean }) {
                 >
                   {t(ui.nav.cta)}
                 </a>
-              </motion.div>
+              </m.div>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   )
 }

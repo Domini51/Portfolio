@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { timeline } from '../../data/timeline'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -12,7 +12,7 @@ function Letters({ word, delay, className }: { word: string; delay: number; clas
   return (
     <span className={`block overflow-hidden pb-[0.06em] ${className ?? ''}`}>
       {[...word].map((ch, i) => (
-        <motion.span
+        <m.span
           key={i}
           className="inline-block"
           variants={{
@@ -21,7 +21,7 @@ function Letters({ word, delay, className }: { word: string; delay: number; clas
           }}
         >
           {ch}
-        </motion.span>
+        </m.span>
       ))}
     </span>
   )
@@ -29,45 +29,68 @@ function Letters({ word, delay, className }: { word: string; delay: number; clas
 
 function NowBuilding({ ready }: { ready: boolean }) {
   const { t } = useLang()
+  const reduce = useReducedMotion()
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  // pri obmedzenom pohybe sa karta sama nestrieda (dá sa spustiť tlačidlom)
+  const [stopped, setStopped] = useState(!!reduce)
 
   useEffect(() => {
-    if (!ready || paused || nowItems.length < 2) return
+    if (!ready || hovered || stopped || nowItems.length < 2) return
     const id = setInterval(() => setIndex((i) => (i + 1) % nowItems.length), 3200)
     return () => clearInterval(id)
-  }, [ready, paused])
+  }, [ready, hovered, stopped])
 
   const item = nowItems[index]
   if (!item) return null
 
   return (
-    <motion.aside
+    <m.aside
       aria-labelledby="now-title"
       className="relative w-full max-w-sm overflow-hidden rounded-[var(--radius-l)] bg-paper-2 p-6 ring-1 ring-inset ring-forest/10"
-      variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, delay: 0.75 } } }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      variants={{ hidden: { y: 24 }, show: { y: 0, transition: { duration: 0.8, ease: EASE, delay: 0.45 } } }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
     >
       <div className="flex items-center justify-between gap-3">
         <h2 id="now-title" className="font-display text-[1rem] font-semibold tracking-[-0.01em] text-moss">
           {t(ui.hero.nowTitle)}
         </h2>
-        <div className="flex gap-1.5" aria-hidden="true">
+        <div className="flex items-center gap-1">
           {nowItems.map((n, i) => (
-            <span
+            <button
               key={n.id}
-              className={`h-1.5 w-5 origin-left rounded-full transition-[transform,background-color] duration-500 ${i === index ? 'scale-x-100 bg-oak' : 'scale-x-[0.3] bg-forest/20'}`}
-            />
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={t(n.title)}
+              aria-current={i === index ? 'true' : undefined}
+              className="group grid size-7 place-items-center rounded-full"
+            >
+              <span
+                className={`block size-2 rounded-full transition-[transform,background-color] duration-500 ${i === index ? 'scale-125 bg-oak' : 'bg-forest/25 group-hover:bg-forest/50'}`}
+              />
+            </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setStopped((v) => !v)}
+            aria-label={t(stopped ? ui.hero.nowPlay : ui.hero.nowPause)}
+            className="ml-1 grid size-8 place-items-center rounded-full ring-1 ring-inset ring-forest/15 transition-colors hover:bg-paper"
+          >
+            {stopped ? (
+              <svg viewBox="0 0 16 16" className="size-3" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z" /></svg>
+            ) : (
+              <svg viewBox="0 0 16 16" className="size-3" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" /></svg>
+            )}
+          </button>
         </div>
       </div>
 
-      <div className="relative mt-5 min-h-[7.5rem]" aria-live="polite">
+      <div className="relative mt-5 min-h-[7.5rem]">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={item.id}
             initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -77,7 +100,7 @@ function NowBuilding({ ready }: { ready: boolean }) {
             <StatusChip status={item.status}>{t(ui.building.status[item.status])}</StatusChip>
             <p className="mt-3 font-display text-step-1 font-semibold leading-tight tracking-[-0.015em]">{t(item.title)}</p>
             {item.text && <p className="mt-2 text-[0.95rem] leading-relaxed text-moss">{t(item.text)}</p>}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -87,7 +110,7 @@ function NowBuilding({ ready }: { ready: boolean }) {
       >
         {t(ui.hero.nowLink)}
       </a>
-    </motion.aside>
+    </m.aside>
   )
 }
 
@@ -95,7 +118,7 @@ export function Hero({ ready }: { ready: boolean }) {
   const { t } = useLang()
 
   return (
-    <motion.section
+    <m.section
       id="top"
       aria-labelledby="hero-title"
       className="relative flex min-h-[100svh] items-center pb-16 pt-[calc(var(--header-h)+3rem)] lg:pb-20"
@@ -104,15 +127,15 @@ export function Hero({ ready }: { ready: boolean }) {
     >
       {/* Pomocné „rysovacie“ čiary – stránka ako rozpracovaný návrh */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <motion.span
+        <m.span
           className="absolute left-0 right-0 top-[calc(var(--header-h)+1.5rem)] h-px origin-left bg-oak/30"
           variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.4, ease: EASE, delay: 0.1 } } }}
         />
-        <motion.span
+        <m.span
           className="absolute bottom-10 left-[calc(var(--gutter)*0.45)] top-0 w-px origin-top bg-oak/30"
           variants={{ hidden: { scaleY: 0 }, show: { scaleY: 1, transition: { duration: 1.4, ease: EASE, delay: 0.25 } } }}
         />
-        <motion.span
+        <m.span
           className="absolute bottom-10 left-0 right-0 h-px origin-right bg-forest/10"
           variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.6, ease: EASE, delay: 0.4 } } }}
         />
@@ -130,14 +153,14 @@ export function Hero({ ready }: { ready: boolean }) {
           </h1>
 
           {/* LCP prvok – je viditeľný hneď, animuje sa len posunom */}
-          <motion.p
+          <m.p
             className="measure mt-8 text-step-1 leading-[1.55] text-forest/90"
             variants={{ hidden: { y: 14 }, show: { y: 0, transition: { duration: 0.8, ease: EASE, delay: 0.3 } } }}
           >
             {t(ui.hero.lead)}
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4"
             variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, delay: 0.68 } } }}
           >
@@ -145,11 +168,11 @@ export function Hero({ ready }: { ready: boolean }) {
             <a href="#projekty" className="link-draw inline-flex min-h-11 items-center font-display font-semibold">
               {t(ui.hero.secondary)}
             </a>
-          </motion.div>
+          </m.div>
         </div>
 
         <NowBuilding ready={ready} />
       </div>
-    </motion.section>
+    </m.section>
   )
 }

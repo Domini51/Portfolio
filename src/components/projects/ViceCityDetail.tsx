@@ -1,5 +1,5 @@
 import { CalendarClock, Clapperboard, Radio, Scissors, Send } from 'lucide-react'
-import { motion, useInView, useReducedMotion } from 'motion/react'
+import { m, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { isLaunched, viceCity } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -31,14 +31,14 @@ function Pipeline() {
     <ol ref={ref} className="relative grid gap-4 md:grid-cols-5 md:gap-3">
       {/* spojnica */}
       <span className="absolute bottom-6 left-[1.6rem] top-6 w-px bg-forest/15 md:bottom-auto md:left-[10%] md:right-[10%] md:top-[1.6rem] md:h-px md:w-auto" aria-hidden="true" />
-      <motion.span
+      <m.span
         className="absolute left-[1.6rem] top-6 h-[calc(100%-3rem)] w-px origin-top bg-oak md:hidden"
         aria-hidden="true"
         initial={false}
         animate={{ scaleY: progress }}
         transition={{ duration: 0.8, ease: EASE }}
       />
-      <motion.span
+      <m.span
         className="absolute left-[10%] top-[1.6rem] hidden h-px w-[80%] origin-left bg-oak md:block"
         aria-hidden="true"
         initial={false}
@@ -50,7 +50,7 @@ function Pipeline() {
         const on = reduce || i <= active
         return (
           <li key={step.id} className="relative flex items-center gap-4 md:flex-col md:text-center">
-            <motion.span
+            <m.span
               className="relative z-10 grid size-[3.2rem] shrink-0 place-items-center rounded-full ring-1 ring-inset ring-forest/20"
               initial={false}
               animate={{
@@ -61,7 +61,7 @@ function Pipeline() {
               transition={{ duration: 0.4, ease: EASE }}
             >
               <Icon className="size-5" aria-hidden="true" strokeWidth={1.8} />
-            </motion.span>
+            </m.span>
             <div>
               <p className="font-display text-[1.05rem] font-semibold leading-tight">{t(step.title)}</p>
               <p className="mt-1 text-[0.9rem] leading-snug text-forest/75">{t(step.text)}</p>
@@ -76,9 +76,10 @@ function Pipeline() {
 /** Mockup telefónu s klipom na výšku. */
 function PhoneMock() {
   const { t } = useLang()
+  const reduce = useReducedMotion()
   return (
     <div className="relative mx-auto w-[min(100%,15rem)]">
-      <motion.div
+      <m.div
         className="aspect-[9/19] rounded-[2.4rem] bg-forest-ink p-2.5 shadow-[0_40px_70px_-35px_rgb(22_41_31/0.8)]"
         initial={{ rotate: -4, y: 20, opacity: 0 }}
         whileInView={{ rotate: -2, y: 0, opacity: 1 }}
@@ -94,20 +95,20 @@ function PhoneMock() {
           {/* titulky klipu */}
           <div className="absolute inset-x-4 bottom-[22%] space-y-1.5" aria-hidden="true">
             {[78, 56].map((w, i) => (
-              <motion.span
+              <m.span
                 key={w}
                 className="mx-auto block h-2.5 origin-center rounded-full bg-oak-light"
                 style={{ width: `${w}%` }}
-                animate={{ scaleX: [0.2, 1, 1, 0.2], opacity: [0, 1, 1, 0] }}
+                animate={reduce ? { scaleX: 1, opacity: 1 } : { scaleX: [0.2, 1, 1, 0.2], opacity: [0, 1, 1, 0] }}
                 transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.25, times: [0, 0.2, 0.8, 1] }}
               />
             ))}
           </div>
           {/* priebeh */}
           <div className="absolute inset-x-4 bottom-[10%] h-1 overflow-hidden rounded-full bg-cream-on-forest/20" aria-hidden="true">
-            <motion.span
+            <m.span
               className="block h-full origin-left bg-cream-on-forest"
-              animate={{ scaleX: [0, 1] }}
+              animate={reduce ? { scaleX: 0.4 } : { scaleX: [0, 1] }}
               transition={{ duration: 5.2, repeat: Infinity, ease: 'linear' }}
             />
           </div>
@@ -117,7 +118,7 @@ function PhoneMock() {
             ))}
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   )
 }
@@ -130,19 +131,19 @@ export default function ViceCityDetail() {
     <>
       <div className="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div>
-          <motion.div className="mb-6 flex flex-wrap items-center gap-3" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}>
+          <m.div className="mb-6 flex flex-wrap items-center gap-3" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}>
             <StatusChip status={launched ? 'done' : 'progress'}>
-              {launched ? (t({ sk: 'Beží od 19. 11. 2026', en: 'Live since 19 Nov 2026' })) : t({ sk: 'Spúšťa sa s vydaním GTA 6 – 19. 11. 2026', en: 'Launches with GTA 6 – 19 Nov 2026' })}
+              {t(launched ? ui.vcm.live : ui.vcm.launches)} {t(viceCity.launchLabel)}
             </StatusChip>
-          </motion.div>
-          <motion.p
+          </m.div>
+          <m.p
             className="measure text-step-1 leading-[1.55] text-forest/90"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}
           >
             {t(viceCity.intro)}
-          </motion.p>
+          </m.p>
 
           <Stagger as="dl" className="mt-10 grid grid-cols-3 gap-4" delay={0.5}>
             {viceCity.facts.map((f) => (

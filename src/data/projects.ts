@@ -184,6 +184,13 @@ export const jarvis = {
   ] as { who: 'me' | 'jarvis'; text: L }[],
   /** Cesta k videu v /public (napr. '/projects/jarvis-demo.mp4'). Kým chýba, zobrazí sa placeholder. */
   video: undefined as string | undefined,
+  /** Krátke názvy rozhovorov na prepínačoch pod chatom (v rovnakom poradí ako `chat`). */
+  chatLabels: [
+    { sk: 'VS Code', en: 'VS Code' },
+    { sk: 'Úlohy', en: 'Tasks' },
+    { sk: 'Mazanie', en: 'Deleting' },
+    { sk: 'Hotovo', en: 'Done' },
+  ] satisfies L[],
   /** Ilustračné rozhovory pre animovaný chat. */
   chat: [
     [

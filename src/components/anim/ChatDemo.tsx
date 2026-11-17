@@ -129,19 +129,27 @@ export function ChatDemo({ onSpeaking }: { onSpeaking?: (state: 'thinking' | 'sp
         </AnimatePresence>
       </div>
 
-      <div className="flex gap-1 border-t border-cream-on-forest/10 p-2" role="group" aria-label={t(ui.jarvis.chatTitle)}>
-        {jarvis.chat.map((c, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-pressed={conv === i}
-            aria-label={t(c[0]!.text)}
-            className="group grid min-h-11 flex-1 place-items-center rounded-lg transition-colors hover:bg-cream-on-forest/5"
-          >
-            <span className={`h-1 w-full max-w-12 rounded-full transition-colors duration-300 ${conv === i ? 'bg-oak-light' : 'bg-cream-on-forest/20 group-hover:bg-cream-on-forest/40'}`} />
-          </button>
-        ))}
+      <div className="border-t border-cream-on-forest/10 px-3 pb-3 pt-2.5">
+        <p id="chat-pick" className="px-1 font-display text-[0.78rem] font-semibold text-cream-on-forest/70">
+          {t(ui.jarvis.chatPick)}
+        </p>
+        <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4" role="group" aria-labelledby="chat-pick">
+          {jarvis.chat.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-pressed={conv === i}
+              className={`relative min-h-11 overflow-hidden rounded-lg px-2 font-display text-[0.85rem] font-semibold ring-1 ring-inset transition-colors duration-300 ${
+                conv === i
+                  ? 'bg-oak-light text-forest-ink ring-oak-light'
+                  : 'text-cream-on-forest/85 ring-cream-on-forest/20 hover:bg-cream-on-forest/10 hover:ring-cream-on-forest/40'
+              }`}
+            >
+              {t(jarvis.chatLabels[i] ?? { sk: `${i + 1}`, en: `${i + 1}` })}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

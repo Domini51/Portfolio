@@ -1,3 +1,4 @@
+import { Cpu } from 'lucide-react'
 import { AnimatePresence, m, useScroll, useSpring } from 'motion/react'
 import { useId, useRef, useState } from 'react'
 import { timeline, type TimelineItem } from '../../data/timeline'
@@ -21,8 +22,9 @@ function Specs({ item }: { item: TimelineItem }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-4 font-display text-[0.92rem] font-semibold ring-1 ring-inset ring-forest/15 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:ring-forest/35"
+        className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-4 font-display text-[0.92rem] font-semibold shadow-[0_1px_0_rgb(30_59_47/0.06)] ring-1 ring-inset ring-oak/45 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:ring-oak"
       >
+        <Cpu className="size-4 text-oak-ink" strokeWidth={1.9} aria-hidden="true" />
         {t(open ? ui.building.specsClose : ui.building.specsOpen)}
         <m.svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.35, ease: EASE }} aria-hidden="true">
           <path d="m4 6 4 4 4-4" />
@@ -114,16 +116,20 @@ function Entry({ item, index }: { item: TimelineItem; index: number }) {
           {item.year && <span className="font-display text-[0.9rem] font-semibold text-oak-ink sm:hidden">{item.year}</span>}
           <StatusChip status={item.status} dot={false}>{t(ui.building.status[item.status])}</StatusChip>
         </div>
-        <h3 className="mt-2 font-display text-step-1 font-semibold leading-snug tracking-[-0.015em]">
-          {item.link ? (
-            <a href={item.link} className="link-draw [background-size:0%_1px] hover:[background-size:100%_1px]">
-              {t(item.title)}
-            </a>
-          ) : (
-            t(item.title)
-          )}
-        </h3>
+        <h3 className="mt-2 font-display text-step-1 font-semibold leading-snug tracking-[-0.015em]">{t(item.title)}</h3>
         {item.text && <p className="measure mt-1.5 leading-relaxed text-moss">{t(item.text)}</p>}
+        {item.link && (
+          <a
+            href={item.link}
+            className="group mt-2 inline-flex min-h-11 items-center gap-1.5 font-display text-[0.92rem] font-semibold text-oak-ink"
+          >
+            <span className="link-draw">{t(ui.projects.seeProject)}</span>
+            <span className="sr-only">: {t(item.title)}</span>
+            <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </a>
+        )}
         <Specs item={item} />
       </div>
     </m.li>

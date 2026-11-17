@@ -1,5 +1,5 @@
-import { m, useIsPresent } from 'motion/react'
-import { lazy, Suspense, useCallback, useEffect, useRef } from 'react'
+import { AnimatePresence, m, useIsPresent, useMotionValue, useReducedMotion } from 'motion/react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { projectCards, type ProjectSlug } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -10,6 +10,115 @@ import { EASE } from '../ui/Reveal'
 const WebDetail = lazy(() => import('./WebDetail'))
 const JarvisDetail = lazy(() => import('./JarvisDetail'))
 const ViceCityDetail = lazy(() => import('./ViceCityDetail'))
+
+/** Tenký pruh pod hlavičkou panela – ukazuje, koľko obsahu je už prečítané. */
+function ScrollProgress({ container }: { container: RefObject<HTMLDivElement | null> }) {
+  const scrollYProgress = useMotionValue(0)
+  useEffect(() => {
+    const el = container.current
+    if (!el) return
+    // počítame sami – obsah detailu sa dočítava neskôr a mení výšku
+    const update = () => {
+      const max = el.scrollHeight - el.clientHeight
+      scrollYProgress.set(max > 0 ? Math.min(1, el.scrollTop / max) : 0)
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const ro = new ResizeObserver(update)
+    Array.from(el.children).forEach((child) => ro.observe(child))
+    return () => {
+      el.removeEventListener('scroll', update)
+      ro.disconnect()
+    }
+  }, [container, scrollYProgress])
+  return (
+    <m.div
+      aria-hidden="true"
+      className="absolute inset-x-0 -bottom-px h-[3px] origin-left bg-oak"
+      style={{ scaleX: scrollYProgress }}
+    />
+  )
+}
+
+/**
+ * Nápoveda „Scrolluj ďalej“ + jemné stmavenie spodku, kým obsah pokračuje.
+ * Šípka zmizne, keď návštevník začne scrollovať; stmavenie zmizne na konci obsahu.
+ */
+function ScrollHint({ container, bg, dark }: { container: RefObject<HTMLDivElement | null>; bg: string; dark: boolean }) {
+  const { t } = useLang()
+  const reduce = useReducedMotion()
+  const [state, setState] = useState({ scrollable: false, scrolled: false, atEnd: false })
+
+  useEffect(() => {
+    const el = container.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollHeight - el.clientHeight
+      setState((prev) => {
+        const next = { scrollable: max > 80, scrolled: prev.scrolled || el.scrollTop > 40, atEnd: el.scrollTop > max - 60 }
+        return next.scrollable === prev.scrollable && next.scrolled === prev.scrolled && next.atEnd === prev.atEnd ? prev : next
+      })
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    // obsah detailu sa načítava postupne – výšku sledujeme
+    const ro = new ResizeObserver(update)
+    Array.from(el.children).forEach((child) => ro.observe(child))
+    ro.observe(el)
+    return () => {
+      el.removeEventListener('scroll', update)
+      ro.disconnect()
+    }
+  }, [container])
+
+  const showFade = state.scrollable && !state.atEnd
+  const showHint = state.scrollable && !state.scrolled
+
+  return (
+    <div className="pointer-events-none sticky bottom-0 z-10 -mt-32 flex h-32 items-end justify-center pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <m.div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ backgroundImage: `linear-gradient(to bottom, ${bg}00, ${bg}e6 70%, ${bg})` }}
+        initial={false}
+        animate={{ opacity: showFade ? 1 : 0 }}
+        transition={{ duration: 0.4 }}
+      />
+      <AnimatePresence>
+        {showHint && (
+          <m.button
+            type="button"
+            onClick={() => container.current?.scrollBy({ top: container.current.clientHeight * 0.75, behavior: reduce ? 'auto' : 'smooth' })}
+            className={`pointer-events-auto relative inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-display text-[0.92rem] font-semibold shadow-[var(--shadow-lift)] ${
+              dark ? 'bg-cream-on-forest text-forest' : 'bg-forest text-paper'
+            }`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: 1.1, duration: 0.5, ease: EASE } }}
+            exit={{ opacity: 0, y: 8, transition: { duration: 0.25 } }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            {t(ui.projects.scrollMore)}
+            <m.svg
+              viewBox="0 0 16 16"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              animate={reduce ? undefined : { y: [0, 3, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path d="M8 3v10M4 9l4 4 4-4" />
+            </m.svg>
+          </m.button>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
 
 export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (then?: string) => void }) {
   const { t } = useLang()
@@ -91,7 +200,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
           exit={{ opacity: 0, transition: { duration: 0.15 } }}
         >
           <div
-            className={`sticky top-0 z-10 border-b backdrop-blur-md ${dark ? 'border-cream-on-forest/10 bg-forest/85' : 'border-forest/10'}`}
+            className={`sticky top-0 z-20 border-b backdrop-blur-md ${dark ? 'border-cream-on-forest/10 bg-forest/85' : 'border-forest/10'}`}
             style={dark ? undefined : { backgroundColor: `${toneBg(slug)}d9` }}
           >
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-[var(--gutter)]">
@@ -122,6 +231,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
                 </svg>
               </button>
             </div>
+            <ScrollProgress container={panelRef} />
           </div>
 
           <div className="mx-auto max-w-6xl px-[var(--gutter)] pb-20 pt-10 sm:pt-14">
@@ -140,6 +250,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
               {slug === 'vice-city' && <ViceCityDetail />}
             </Suspense>
           </div>
+          <ScrollHint container={panelRef} bg={dark ? '#1E3B2F' : toneBg(slug)} dark={dark} />
         </m.div>
       </div>
     </div>,

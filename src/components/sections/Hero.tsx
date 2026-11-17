@@ -1,4 +1,4 @@
-import { AnimatePresence, m, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { timeline } from '../../data/timeline'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -114,6 +114,36 @@ function NowBuilding({ ready }: { ready: boolean }) {
   )
 }
 
+/** Nápoveda, že stránka pokračuje – zmizne, keď návštevník začne scrollovať. */
+function ScrollCue({ ready }: { ready: boolean }) {
+  const { t } = useLang()
+  const reduce = useReducedMotion()
+  const { scrollY } = useScroll()
+  const [hidden, setHidden] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (y) => setHidden(y > 60))
+
+  return (
+    <m.a
+      href="#projekty"
+      className="group absolute bottom-14 left-[max(var(--gutter),calc((100%-76rem)/2))] hidden min-h-11 items-center gap-3 font-display text-[0.92rem] font-semibold text-forest/80 transition-colors hover:text-forest md:inline-flex"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: ready && !hidden ? 1 : 0 }}
+      transition={{ duration: 0.5, delay: ready && !hidden ? 1.2 : 0 }}
+      style={{ pointerEvents: hidden ? 'none' : 'auto' }}
+      tabIndex={hidden ? -1 : undefined}
+    >
+      <span className="relative block h-9 w-[1.4rem] rounded-full ring-1 ring-inset ring-forest/35 transition-colors group-hover:ring-forest/70" aria-hidden="true">
+        <m.span
+          className="absolute left-1/2 top-2 block size-1.5 -translate-x-1/2 rounded-full bg-oak"
+          animate={reduce ? undefined : { y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      </span>
+      {t(ui.hero.scrollCue)}
+    </m.a>
+  )
+}
+
 export function Hero({ ready }: { ready: boolean }) {
   const { t } = useLang()
 
@@ -121,7 +151,7 @@ export function Hero({ ready }: { ready: boolean }) {
     <m.section
       id="top"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] items-center pb-16 pt-[calc(var(--header-h)+3rem)] lg:pb-20"
+      className="relative flex min-h-[100svh] items-center pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-32"
       initial="hidden"
       animate={ready ? 'show' : 'hidden'}
     >
@@ -173,6 +203,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <NowBuilding ready={ready} />
       </div>
+      <ScrollCue ready={ready} />
     </m.section>
   )
 }

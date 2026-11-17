@@ -100,7 +100,10 @@ export default function JarvisDetail() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-center text-[0.88rem] text-cream-on-forest/70">{t(ui.jarvis.orbHint)}</p>
+          <p className="mt-3 text-center text-[0.88rem] text-cream-on-forest/70">
+            <span className="pointer-coarse:hidden">{t(ui.jarvis.orbHint)}</span>
+            <span className="hidden pointer-coarse:inline">{t(ui.jarvis.orbHintTouch)}</span>
+          </p>
         </m.div>
 
         <Reveal delay={0.55}>

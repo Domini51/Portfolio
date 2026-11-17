@@ -1,4 +1,4 @@
-import { Check, Copy, Mail, Phone } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { contact } from '../../data/contact'
@@ -265,9 +265,10 @@ export function Contact() {
                 </span>
                 <span>
                   <span className="block font-display text-[0.85rem] font-semibold text-cream-on-forest/70">{t(ui.contact.phone)}</span>
-                  <span className="link-draw [background-size:0%_1px] font-display text-step-2 font-bold tracking-[-0.02em] group-hover:[background-size:100%_1px]">
+                  <span className="link-draw [background-size:0%_1px] pointer-coarse:[background-size:100%_1px] font-display text-step-2 font-bold tracking-[-0.02em] group-hover:[background-size:100%_1px]">
                     {contact.phoneDisplay}
                   </span>
+                  <ArrowUpRight className="ml-1 inline size-5 align-[-0.1em] text-oak-light transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
                 </span>
               </a>
             </StaggerItem>
@@ -278,9 +279,10 @@ export function Contact() {
                 </span>
                 <span className="min-w-0">
                   <span className="block font-display text-[0.85rem] font-semibold text-cream-on-forest/70">{t(ui.contact.email)}</span>
-                  <span className="link-draw [background-size:0%_1px] break-all font-display text-step-1 font-bold tracking-[-0.015em] group-hover:[background-size:100%_1px] sm:text-step-2">
+                  <span className="link-draw [background-size:0%_1px] pointer-coarse:[background-size:100%_1px] break-all font-display text-step-1 font-bold tracking-[-0.015em] group-hover:[background-size:100%_1px] sm:text-step-2">
                     {contact.email}
                   </span>
+                  <ArrowUpRight className="ml-1 inline size-5 align-[-0.1em] text-oak-light transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
                 </span>
               </a>
             </StaggerItem>

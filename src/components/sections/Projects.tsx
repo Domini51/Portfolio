@@ -68,22 +68,13 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
           variants={{ rest: { y: 0 }, hover: { y: -6, transition: { duration: 0.4, ease: EASE } } }}
         />
         <m.div
-          className={wide ? 'md:grid md:grid-cols-2 md:items-center md:gap-8 lg:block' : undefined}
+          className={`flex h-full flex-col ${wide ? 'md:grid md:grid-cols-2 md:items-center md:gap-8 lg:flex' : ''}`}
           variants={{ rest: { y: 0 }, hover: { y: -6, transition: { duration: 0.4, ease: EASE } } }}
         >
           <Visual />
-          <div>
-          <div className="mt-6 flex items-center justify-between gap-3">
+          <div className="flex flex-1 flex-col">
+          <div className="mt-6">
             <span className={`font-display text-[0.85rem] font-semibold ${tone.sub}`}>{t(status)}</span>
-            <m.span
-              aria-hidden="true"
-              className={`grid size-10 place-items-center rounded-full ring-1 ring-inset ${tone.onDark ? 'ring-cream-on-forest/30' : 'ring-forest/20'}`}
-              variants={{ rest: { rotate: 0, scale: 1 }, hover: { rotate: 45, scale: 1.08, transition: { duration: 0.4, ease: EASE } } }}
-            >
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                <path d="M8 3v10M3 8h10" />
-              </svg>
-            </m.span>
           </div>
           <h3 className="mt-3 font-display text-step-2 font-bold tracking-[-0.025em]">
             {t(card.title)}
@@ -97,6 +88,26 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
               </li>
             ))}
           </ul>
+          {/* nápoveda: karta sa dá otvoriť (na dotykových zariadeniach „Ťukni“) */}
+          <div aria-hidden="true" className="mt-auto pt-6">
+          <div className={`flex items-center justify-between gap-3 border-t pt-4 ${tone.onDark ? 'border-cream-on-forest/15' : 'border-forest/12'}`}>
+            <span className="font-display text-[0.92rem] font-semibold">
+              <span className="pointer-coarse:hidden">{t(ui.projects.clickHint)}</span>
+              <span className="hidden pointer-coarse:inline">{t(ui.projects.tapHint)}</span>
+            </span>
+            <m.span
+              className={`grid size-10 place-items-center rounded-full ring-1 ring-inset ${tone.onDark ? 'ring-cream-on-forest/30' : 'ring-forest/25'}`}
+              variants={{
+                rest: { x: 0, scale: 1 },
+                hover: { x: 4, scale: 1.08, transition: { duration: 0.4, ease: EASE } },
+              }}
+            >
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </m.span>
+          </div>
+          </div>
           </div>
         </m.div>
       </m.a>

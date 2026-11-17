@@ -69,6 +69,9 @@ function VideoDemo() {
   )
 }
 
+// najprv funkcie, ktoré už fungujú, potom tie vo vývoji
+const features = [...jarvis.features].sort((a, b) => Number(a.inDevelopment) - Number(b.inDevelopment))
+
 export default function JarvisDetail() {
   const { t } = useLang()
   const [pointer, setPointer] = useState(false)
@@ -118,41 +121,45 @@ export default function JarvisDetail() {
         <VideoDemo />
       </Reveal>
 
-      <h3 className="mt-20 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.jarvis.featuresTitle)}</h3>
-      <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" gap={0.07}>
-        {jarvis.features.map((f) => {
+      <h3 className="mt-16 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.jarvis.featuresTitle)}</h3>
+      <Stagger as="ul" className="mt-8 grid gap-3 md:grid-cols-2" gap={0.06}>
+        {features.map((f, i) => {
           const Icon = ICONS[f.icon]
+          // pri nepárnom počte sa posledná karta roztiahne na celú šírku
+          const wide = features.length % 2 === 1 && i === features.length - 1
           return (
             <StaggerItem
               as="li"
               key={f.id}
-              className="group relative rounded-[var(--radius-m)] bg-cream-on-forest/[0.06] p-5 ring-1 ring-inset ring-cream-on-forest/10 transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-cream-on-forest/[0.1]"
+              className={`group flex items-center gap-4 rounded-[var(--radius-m)] bg-cream-on-forest/[0.06] p-4 ring-1 ring-inset ring-cream-on-forest/10 transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-cream-on-forest/[0.1] sm:p-5 ${wide ? 'md:col-span-2' : ''}`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <span className="grid size-11 place-items-center rounded-xl bg-oak-light/15 text-oak-light transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-[-8deg] group-hover:scale-110">
-                  <Icon className="size-5" aria-hidden="true" strokeWidth={1.8} />
-                </span>
-                <StatusChip status={f.inDevelopment ? 'progress' : 'done'} onDark>
-                  {t(f.inDevelopment ? ui.projects.inDevelopment : ui.projects.works)}
-                </StatusChip>
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-oak-light/15 text-oak-light transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-[-8deg] group-hover:scale-110">
+                <Icon className="size-5" aria-hidden="true" strokeWidth={1.8} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-[1.05rem] font-semibold leading-snug tracking-[-0.01em]">{t(f.text)}</p>
+                <div className="mt-1.5">
+                  <StatusChip status={f.inDevelopment ? 'progress' : 'done'} onDark>
+                    {t(f.inDevelopment ? ui.projects.inDevelopment : ui.projects.works)}
+                  </StatusChip>
+                </div>
               </div>
-              <h4 className="mt-4 font-display text-[1.12rem] font-semibold leading-snug tracking-[-0.01em]">{t(f.title)}</h4>
-              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-cream-on-forest/75">{t(f.text)}</p>
             </StaggerItem>
           )
         })}
-        <StaggerItem as="li" className="rounded-[var(--radius-m)] p-5 ring-1 ring-inset ring-cream-on-forest/20">
-          <h4 className="font-display text-[1.12rem] font-semibold tracking-[-0.01em]">{t(ui.projects.tech)}</h4>
-          <ul className="mt-3 space-y-2">
-            {jarvis.tech.map((item) => (
-              <li key={item.sk} className="flex items-baseline gap-2.5 text-[0.95rem] leading-snug text-cream-on-forest/85">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-oak-light" aria-hidden="true" />
-                {t(item)}
-              </li>
-            ))}
-          </ul>
-        </StaggerItem>
       </Stagger>
+
+      <Reveal className="mt-3 rounded-[var(--radius-m)] p-5 ring-1 ring-inset ring-cream-on-forest/20 sm:p-6">
+        <h4 className="font-display text-[1.12rem] font-semibold tracking-[-0.01em]">{t(ui.projects.tech)}</h4>
+        <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          {jarvis.tech.map((item) => (
+            <li key={item.sk} className="flex items-baseline gap-2.5 text-[0.95rem] leading-snug text-cream-on-forest/85">
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-oak-light" aria-hidden="true" />
+              {t(item)}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
     </>
   )

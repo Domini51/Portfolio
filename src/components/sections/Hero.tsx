@@ -1,4 +1,4 @@
-import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { m, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { timeline } from '../../data/timeline'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -41,8 +41,7 @@ function NowBuilding({ ready }: { ready: boolean }) {
     return () => clearInterval(id)
   }, [ready, hovered, stopped])
 
-  const item = nowItems[index]
-  if (!item) return null
+  if (nowItems.length === 0) return null
 
   return (
     <m.aside
@@ -88,20 +87,29 @@ function NowBuilding({ ready }: { ready: boolean }) {
         </div>
       </div>
 
-      <div className="relative mt-5 min-h-[7.5rem]">
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div
-            key={item.id}
-            initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            <StatusChip status={item.status}>{t(ui.building.status[item.status])}</StatusChip>
-            <p className="mt-3 font-display text-step-1 font-semibold leading-tight tracking-[-0.015em]">{t(item.title)}</p>
-            {item.text && <p className="mt-2 text-[0.95rem] leading-relaxed text-moss">{t(item.text)}</p>}
-          </m.div>
-        </AnimatePresence>
+      {/* všetky položky sú v jednej bunke mriežky → karta má vždy výšku najdlhšej a obsah pod ňou neposkakuje */}
+      <div className="mt-5 grid">
+        {nowItems.map((n, i) => {
+          const active = i === index
+          return (
+            <m.div
+              key={n.id}
+              className="[grid-area:1/1]"
+              aria-hidden={!active}
+              initial={false}
+              animate={
+                active
+                  ? { opacity: 1, y: 0, filter: 'blur(0px)', visibility: 'visible' }
+                  : { opacity: 0, y: -10, filter: 'blur(4px)', transitionEnd: { visibility: 'hidden' } }
+              }
+              transition={{ duration: 0.45, ease: EASE, delay: active ? 0.2 : 0 }}
+            >
+              <StatusChip status={n.status}>{t(ui.building.status[n.status])}</StatusChip>
+              <p className="mt-3 font-display text-step-1 font-semibold leading-tight tracking-[-0.015em]">{t(n.title)}</p>
+              {n.text && <p className="mt-2 text-[0.95rem] leading-relaxed text-moss">{t(n.text)}</p>}
+            </m.div>
+          )
+        })}
       </div>
 
       <a

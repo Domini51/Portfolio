@@ -130,7 +130,7 @@ export function MonitorBuilder({ label, doneLabel }: { label: string; doneLabel:
         <div className="relative aspect-[16/10] overflow-hidden rounded-[clamp(4px,0.8vw,8px)] bg-white" aria-hidden="true">
           {/* pozadie hera – Jarvis ho „zafarbí“ */}
           <m.div
-            className="absolute inset-x-0 top-[10%] h-[52%] origin-left bg-[#F3EDE2]"
+            className="absolute inset-x-0 top-[10%] h-[52%] origin-left bg-paper"
             initial={false}
             animate={{ scaleX: tinted ? 1 : 0, opacity: tinted ? 1 : 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

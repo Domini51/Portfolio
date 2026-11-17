@@ -49,7 +49,7 @@ export const projectCards: ProjectCardData[] = [
       sk: 'Automat, ktorý v streamoch GTA 6 nájde najlepšie momenty, zostrihá ich na výšku a naplánuje na sociálne siete.',
       en: 'An automated system that finds the best moments in GTA 6 streams, cuts them into vertical clips and schedules them on social media.',
     },
-    tags: ['ffmpeg', 'Metricool', '9:16'],
+    tags: ['ffmpeg', 'Metricool'],
     // stav karty Vice City Moments sa skladá z dátumu spustenia (pozri Projects.tsx)
     status: { sk: 'Spúšťa sa', en: 'Launches' },
     tone: 'oak',
@@ -102,7 +102,7 @@ export const websites: Website[] = [
 
 export type JarvisFeature = {
   id: string
-  title: L
+  /** Jedna veta – čo Jarvis vie */
   text: L
   /** true = funkcia je vo vývoji (zobrazí sa štítok „Vo vývoji“) */
   inDevelopment: boolean
@@ -124,50 +124,43 @@ export const jarvis = {
     {
       id: 'voice',
       icon: 'voice',
-      title: { sk: 'Hlasová komunikácia po slovensky', en: 'Voice conversation in Slovak' },
-      text: { sk: 'Rozprávam sa s ním normálne a odpovedá hlasom.', en: 'I talk to it normally and it answers out loud.' },
+      text: { sk: 'Rozpráva po slovensky a odpovedá hlasom.', en: 'Speaks Slovak and answers out loud.' },
       inDevelopment: false,
     },
     {
       id: 'wake',
       icon: 'wake',
-      title: { sk: 'Aktivácia slovami „Hey Jarvis“', en: 'Wake word “Hey Jarvis”' },
-      text: { sk: 'Zapne sa sám, keď ho oslovím.', en: 'It wakes up on its own when I call it.' },
+      text: { sk: 'Zapne sa sám, keď poviem „Hey Jarvis“.', en: 'Wakes up on its own when I say “Hey Jarvis”.' },
       inDevelopment: true,
     },
     {
       id: 'tasks',
       icon: 'tasks',
-      title: { sk: 'Vykonáva úlohy na počítači', en: 'Does tasks on my computer' },
-      text: { sk: 'Otvorí aplikácie, súbory a urobí kroky za mňa.', en: 'Opens apps and files and does the steps for me.' },
+      text: { sk: 'Otvára aplikácie a súbory a robí kroky na počítači za mňa.', en: 'Opens apps and files and does the steps on my computer for me.' },
       inDevelopment: false,
     },
     {
       id: 'screen',
       icon: 'screen',
-      title: { sk: 'Vidí moju obrazovku', en: 'Sees my screen' },
-      text: { sk: 'Len vtedy, keď mu to dovolím.', en: 'Only when I allow it.' },
+      text: { sk: 'Vidí moju obrazovku – ale len vtedy, keď mu to dovolím.', en: 'Sees my screen – but only when I allow it.' },
       inDevelopment: false,
     },
     {
       id: 'code',
       icon: 'code',
-      title: { sk: 'Pomáha s programovaním', en: 'Helps me code' },
-      text: { sk: 'Vysvetlí chybu, navrhne riešenie, napíše kód.', en: 'Explains errors, suggests fixes, writes code.' },
+      text: { sk: 'Pomáha s programovaním: vysvetlí chybu, navrhne riešenie a napíše kód.', en: 'Helps me code: explains errors, suggests fixes and writes code.' },
       inDevelopment: false,
     },
     {
       id: 'notify',
       icon: 'notify',
-      title: { sk: 'Sám ma upozorní', en: 'Tells me when it’s done' },
-      text: { sk: 'Keď dokončí úlohu, ozve sa.', en: 'When it finishes a task, it lets me know.' },
+      text: { sk: 'Sám ma upozorní, keď dokončí úlohu.', en: 'Lets me know on its own when a task is done.' },
       inDevelopment: false,
     },
     {
       id: 'shield',
       icon: 'shield',
-      title: { sk: 'Pred rizikom sa opýta', en: 'Asks before risky actions' },
-      text: { sk: 'Nič nezmaže ani neodošle bez môjho súhlasu.', en: 'It won’t delete or send anything without my OK.' },
+      text: { sk: 'Pred rizikovými akciami sa najprv opýta – nič nezmaže ani neodošle bez môjho súhlasu.', en: 'Asks before anything risky – it won’t delete or send anything without my OK.' },
       inDevelopment: false,
     },
   ] satisfies JarvisFeature[],
@@ -248,7 +241,8 @@ export const viceCity = {
     { value: '1×', label: { sk: 'týždenne kompilácia top momentov', en: 'weekly compilation of top moments' } },
     { value: '9:16', label: { sk: 'na výšku, s titulkami', en: 'vertical, with captions' } },
   ] satisfies { value: string; label: L }[],
-  tech: ['ffmpeg', 'Metricool', 'TikTok', 'YouTube Shorts', 'Instagram Reels'],
+  /** Len technológie – platformy sú v `channels` */
+  tech: ['ffmpeg', 'Metricool'],
   channels: [
     { id: 'youtube', name: 'YouTube', handle: '@streamsofvicecity', url: 'https://www.youtube.com/@streamsofvicecity' },
     { id: 'tiktok', name: 'TikTok', handle: '@streamsofvicecity', url: 'https://www.tiktok.com/@streamsofvicecity' },

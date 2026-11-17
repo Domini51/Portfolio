@@ -39,16 +39,44 @@ function PhotoPlaceholder() {
   )
 }
 
-export function About() {
+/** Úspechy a prax – pod fotkou (riadky) alebo na užších obrazovkách pod zručnosťami (mriežka). */
+function Achievements({ layout }: { layout: 'rows' | 'grid' }) {
   const { t, lang } = useLang()
   return (
-    <section id="o-mne" aria-labelledby="about-title" className="relative py-24 sm:py-32">
+    <>
+      <h3 className="font-display text-step-2 font-bold tracking-[-0.025em]">{t(ui.about.achievementsTitle)}</h3>
+      <Stagger as="dl" className={layout === 'grid' ? 'mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3' : 'mt-5'} gap={0.1}>
+        {about.achievements.map((a) => (
+          <StaggerItem
+            key={a.label.sk}
+            className={layout === 'grid' ? 'border-t-2 border-forest pt-4' : 'flex items-baseline gap-4 border-t border-forest/20 py-3.5 last:border-b'}
+          >
+            <dt className="sr-only">{t(a.label)}</dt>
+            <dd className={`font-display font-bold tracking-[-0.03em] ${layout === 'grid' ? 'text-step-3' : 'min-w-[6.5rem] text-step-2'}`}>
+              {lang === 'en' && a.valueEn ? a.valueEn : a.value}
+            </dd>
+            <dd className={layout === 'grid' ? 'mt-1 text-moss' : 'text-[0.95rem] leading-snug text-moss'}>{t(a.label)}</dd>
+          </StaggerItem>
+        ))}
+      </Stagger>
+    </>
+  )
+}
+
+export function About() {
+  const { t } = useLang()
+  return (
+    <section id="o-mne" aria-labelledby="about-title" className="relative py-16 sm:py-20 lg:py-24">
       <div className="wrap">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <AnimatedHeading id="about-title" text={t(ui.about.title)} className="mb-10 text-step-4 font-bold tracking-[-0.035em]" />
+            <AnimatedHeading id="about-title" text={t(ui.about.title)} className="mb-8 text-step-4 font-bold tracking-[-0.035em]" />
             <div className="max-w-[17rem] sm:max-w-sm">
               <PhotoPlaceholder />
+            </div>
+            {/* na širokých obrazovkách pod fotkou – vľavo nezostane prázdne miesto */}
+            <div className="mt-10 hidden max-w-sm lg:block">
+              <Achievements layout="rows" />
             </div>
           </div>
 
@@ -66,8 +94,8 @@ export function About() {
               </a>
             </Reveal>
 
-            <h3 className="mt-20 font-display text-step-2 font-bold tracking-[-0.025em]">{t(ui.about.skillsTitle)}</h3>
-            <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2" gap={0.08}>
+            <h3 className="mt-14 font-display text-step-2 font-bold tracking-[-0.025em]">{t(ui.about.skillsTitle)}</h3>
+            <Stagger as="ul" className="mt-6 grid gap-4 sm:grid-cols-2" gap={0.08}>
               {skillGroups.map((g) => {
                 const Icon = ICONS[g.icon]
                 return (
@@ -105,16 +133,9 @@ export function About() {
               })}
             </Stagger>
 
-            <h3 className="mt-20 font-display text-step-2 font-bold tracking-[-0.025em]">{t(ui.about.achievementsTitle)}</h3>
-            <Stagger as="dl" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3" gap={0.1}>
-              {about.achievements.map((a) => (
-                <StaggerItem key={a.label.sk} className="border-t-2 border-forest pt-4">
-                  <dt className="sr-only">{t(a.label)}</dt>
-                  <dd className="font-display text-step-3 font-bold tracking-[-0.03em]">{lang === 'en' && a.valueEn ? a.valueEn : a.value}</dd>
-                  <dd className="mt-1 text-moss">{t(a.label)}</dd>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <div className="mt-14 lg:hidden">
+              <Achievements layout="grid" />
+            </div>
           </div>
         </div>
       </div>

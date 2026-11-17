@@ -54,8 +54,8 @@ function Pipeline() {
               className="relative z-10 grid size-[3.2rem] shrink-0 place-items-center rounded-full ring-1 ring-inset ring-forest/20"
               initial={false}
               animate={{
-                backgroundColor: on ? '#1E3B2F' : '#F3EDE2',
-                color: on ? '#F3EDE2' : '#1E3B2F',
+                backgroundColor: on ? '#1E3B2F' : '#EDE4D3',
+                color: on ? '#EDE4D3' : '#1E3B2F',
                 scale: i === active && !reduce ? 1.12 : 1,
               }}
               transition={{ duration: 0.4, ease: EASE }}

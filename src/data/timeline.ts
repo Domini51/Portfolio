@@ -30,12 +30,16 @@ export const timeline: TimelineItem[] = [
     id: 'hackathon-2024',
     year: '2024',
     title: { sk: 'Hackathon – umiestnenie v top 10', en: 'Hackathon – top 10 finish' },
+    // [DOPLNIŤ: popis hackathonu 2024] – názov podujatia, čo ste postavili, tím
+    text: { sk: 'Popis doplním', en: 'Description coming soon' },
     status: 'done',
   },
   {
     id: 'hackathon-2025',
     year: '2025',
     title: { sk: 'Hackathon – umiestnenie v top 5', en: 'Hackathon – top 5 finish' },
+    // [DOPLNIŤ: popis hackathonu 2025] – názov podujatia, čo ste postavili, tím
+    text: { sk: 'Popis doplním', en: 'Description coming soon' },
     status: 'done',
   },
   {

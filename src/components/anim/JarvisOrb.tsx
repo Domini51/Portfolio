@@ -105,7 +105,7 @@ export function JarvisOrb({
       <svg viewBox="0 0 300 300" className="relative size-full" aria-hidden="true">
         <defs>
           <radialGradient id="orb-core" cx="50%" cy="42%" r="60%">
-            <stop offset="0%" stopColor="#F3EDE2" />
+            <stop offset="0%" stopColor="#EDE4D3" />
             <stop offset="70%" stopColor="#E6D3B8" />
             <stop offset="100%" stopColor="#A0713F" />
           </radialGradient>

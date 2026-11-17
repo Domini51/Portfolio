@@ -136,37 +136,6 @@ function Entry({ item, index }: { item: TimelineItem; index: number }) {
   )
 }
 
-const COUNTS = (['done', 'progress', 'planned'] as const).map((status) => ({
-  status,
-  count: timeline.filter((i) => i.status === status).length,
-}))
-
-/** Bočný prehľad – koľko je hotové, rozpracované a plánované (len na širokých obrazovkách). */
-function Summary() {
-  const { t } = useLang()
-  return (
-    <aside className="hidden lg:block" aria-hidden="true">
-      <div className="sticky top-28 rounded-[var(--radius-l)] bg-paper-2 p-6 ring-1 ring-inset ring-forest/10">
-        <ul className="space-y-5">
-          {COUNTS.map(({ status, count }, i) => (
-            <m.li
-              key={status}
-              className="flex items-end justify-between gap-4 border-b border-forest/10 pb-4 last:border-0 last:pb-0"
-              initial={{ opacity: 0, x: 16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease: EASE, delay: 0.1 * i }}
-            >
-              <StatusChip status={status}>{t(ui.building.status[status])}</StatusChip>
-              <span className="font-display text-step-3 font-bold leading-none tracking-[-0.03em]">{count}</span>
-            </m.li>
-          ))}
-        </ul>
-      </div>
-    </aside>
-  )
-}
-
 export function Building() {
   const { t } = useLang()
   const listRef = useRef<HTMLDivElement>(null)
@@ -174,7 +143,7 @@ export function Building() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
   return (
-    <section id="co-staviam" aria-labelledby="building-title" className="relative py-24 sm:py-32">
+    <section id="co-staviam" aria-labelledby="building-title" className="relative py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
           <AnimatedHeading id="building-title" text={t(ui.building.title)} className="text-step-4 font-bold tracking-[-0.035em]" />
@@ -183,8 +152,7 @@ export function Building() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
-        <div ref={listRef} className="relative max-w-4xl">
+        <div ref={listRef} className="relative mt-12 max-w-4xl">
           {/* os – kreslí sa pri scrollovaní */}
           <span className="absolute bottom-0 left-[1.125rem] top-2 w-px bg-forest/12 sm:left-[calc(5.5rem+1.5rem+1.125rem)]" aria-hidden="true" />
           <m.span
@@ -222,8 +190,6 @@ export function Building() {
               <Entry key={item.id} item={item} index={i} />
             ))}
           </ol>
-        </div>
-        <Summary />
         </div>
       </div>
     </section>

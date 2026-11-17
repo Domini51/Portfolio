@@ -124,7 +124,6 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
   const { t } = useLang()
   const card = projectCards.find((p) => p.slug === slug)!
   const dark = card.tone === 'forest'
-  const closeRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const isPresent = useIsPresent()
   const presentRef = useRef(isPresent)
@@ -143,7 +142,9 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
 
   useEffect(() => {
     const returnTo = document.getElementById(`card-${slug}`)
-    const t = setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 50)
+    // fokus na panel (nie na ×) – krúžok fokusu sa tak ukáže len pri ovládaní klávesnicou
+    // a šípkami / medzerníkom sa dá hneď scrollovať
+    const t = setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 50)
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close()
       if (e.key === 'Tab' && panelRef.current) {
@@ -154,7 +155,7 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
         const first = focusables[0]
         const last = focusables[focusables.length - 1]
         if (!first || !last) return
-        if (e.shiftKey && document.activeElement === first) {
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) {
           e.preventDefault()
           last.focus()
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -194,7 +195,8 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
         />
         <m.div
           ref={panelRef}
-          className={`pointer-events-auto absolute inset-0 overflow-y-auto overscroll-contain rounded-[26px] ${dark ? 'on-forest text-cream-on-forest' : 'text-forest'}`}
+          tabIndex={-1}
+          className={`pointer-events-auto absolute inset-0 overflow-y-auto outline-none overscroll-contain rounded-[26px] ${dark ? 'on-forest text-cream-on-forest' : 'text-forest'}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.35, delay: 0.25 } }}
           exit={{ opacity: 0, transition: { duration: 0.15 } }}
@@ -220,7 +222,6 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
                 <span className="hidden sm:inline">{t(ui.projects.back)}</span>
               </button>
               <button
-                ref={closeRef}
                 type="button"
                 onClick={() => close()}
                 aria-label={t(ui.projects.close)}

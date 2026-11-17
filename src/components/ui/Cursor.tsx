@@ -4,7 +4,7 @@ import { m } from 'motion/react'
 export function CursorGlyph({
   label,
   color,
-  textColor = '#F3EDE2',
+  textColor = '#EDE4D3',
   pressed = false,
   size = 'md',
 }: {

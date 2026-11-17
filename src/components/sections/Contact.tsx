@@ -106,7 +106,7 @@ function ContactForm() {
   }
 
   const fieldCls = (f: Field) =>
-    `mt-2 block w-full rounded-xl bg-paper px-4 py-3 text-forest-ink placeholder:text-moss/80 ring-1 ring-inset transition-[box-shadow] duration-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-light ${
+    `mt-2 block w-full rounded-xl bg-paper px-4 py-3 text-forest-ink placeholder:text-moss ring-1 ring-inset transition-[box-shadow] duration-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak-light ${
       errors[f] ? 'ring-2 ring-[#b4532a]' : 'ring-forest/15 focus:ring-forest/40'
     }`
 
@@ -232,7 +232,7 @@ function FieldError({ id, errKey }: { id: string; errKey?: ErrKey }) {
 export function Contact() {
   const { t } = useLang()
   return (
-    <section id="kontakt" tabIndex={-1} aria-labelledby="contact-title" className="outline-none on-forest relative overflow-hidden bg-forest py-24 text-cream-on-forest sm:py-32">
+    <section id="kontakt" tabIndex={-1} aria-labelledby="contact-title" className="outline-none on-forest relative overflow-hidden bg-forest py-16 text-cream-on-forest sm:py-20 lg:py-24">
       <m.span
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full border border-cream-on-forest/10"

@@ -38,15 +38,15 @@
 
 /* ---------- Dizajnové tokeny ---------- */
 @theme {
-  --color-paper: #f3ede2;
-  --color-paper-2: #e9e1d2;
-  --color-paper-3: #ddd2bf;
+  --color-paper: #ede4d3;
+  --color-paper-2: #e2d6c1;
+  --color-paper-3: #d6c8af;
   --color-forest: #1e3b2f;
   --color-forest-2: #2b5141;
   --color-forest-ink: #16291f;
-  --color-moss: #4a5a4f; /* sekundárny text: 6,3 : 1 na papieri, 5,6 : 1 na paper-2 */
+  --color-moss: #4a5a4f; /* sekundárny text: 5,8 : 1 na papieri, 5,1 : 1 na paper-2 */
   --color-oak: #a0713f; /* akcent – čiary, ikony, dekor */
-  --color-oak-ink: #7a522c; /* akcent v drobnom texte: 5,9 : 1 na papieri */
+  --color-oak-ink: #7a522c; /* akcent v drobnom texte: 5,4 : 1 na papieri */
   --color-oak-light: #e6d3b8;
   --color-cream-on-forest: #efe7d8;
 

@@ -7,7 +7,7 @@ import { JarvisVisual, ViceCityVisual, WebVisual } from '../projects/CardVisuals
 import { AnimatedHeading, EASE, Reveal } from '../ui/Reveal'
 
 const TONES: Record<ProjectCardData['tone'], { bg: string; text: string; sub: string; tag: string; onDark: boolean }> = {
-  paper: { bg: '#E9E1D2', text: 'text-forest', sub: 'text-moss', tag: 'bg-paper text-forest ring-forest/10', onDark: false },
+  paper: { bg: '#E2D6C1', text: 'text-forest', sub: 'text-moss', tag: 'bg-paper text-forest ring-forest/10', onDark: false },
   forest: { bg: '#1E3B2F', text: 'text-cream-on-forest', sub: 'text-cream-on-forest/80', tag: 'bg-cream-on-forest/10 text-cream-on-forest ring-cream-on-forest/20', onDark: true },
   oak: { bg: '#E6D3B8', text: 'text-forest', sub: 'text-forest/80', tag: 'bg-paper/70 text-forest ring-forest/10', onDark: false },
 }
@@ -118,7 +118,7 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
 export function Projects({ onOpen }: { onOpen: (s: ProjectSlug) => void }) {
   const { t } = useLang()
   return (
-    <section id="projekty" aria-labelledby="projects-title" className="py-24 sm:py-32">
+    <section id="projekty" aria-labelledby="projects-title" className="py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
           <AnimatedHeading id="projects-title" text={t(ui.projects.title)} className="text-step-4 font-bold tracking-[-0.035em]" />

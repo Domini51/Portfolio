@@ -70,8 +70,6 @@ export const bank = {
     sk: 'S projektom sme postúpili a prezentovali sme ho firmám na ZAIT.',
     en: 'The project made it through the selection and we presented it to companies at ZAIT.',
   } satisfies L,
-  /** Prezentácia projektu (Canva). */
-  presentation: 'https://canva.link/3sjmoo007mgi0y3' as string | undefined,
   /** [DOPLNIŤ: URL GitHub repozitára – až po odstránení API kľúča z repozitára] – kým chýba, tlačidlo sa nezobrazí. */
   repo: undefined as string | undefined,
   /** Galéria videí v /public/projects/banka/ – prvé sa zobrazí ako hlavné. Poster = náhľad videa. Rozmery 1920 × 992. */

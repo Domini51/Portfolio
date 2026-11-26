@@ -3,12 +3,13 @@ import type { L } from '../i18n/LanguageProvider'
 /**
  * PROJEKTY – všetko, čo sa zobrazuje v sekcii Projekty a v ich detailoch.
  *
+ * Poradie kariet = poradie v `projectCards`. Prvá karta je široká (hlavný projekt).
  * Ako pridať web: pridaj objekt do `websites` nižšie.
  * Ako zmeniť stav funkcie Jarvisa: prepni `inDevelopment` v `jarvis.features`.
  * Screenshot: ulož obrázok do /public/projects/ a vyplň `image` (napr. '/projects/stageup.webp').
  */
 
-export type ProjectSlug = 'weby' | 'jarvis' | 'vice-city'
+export type ProjectSlug = 'investicna-banka' | 'jarvis' | 'weby'
 
 export type ProjectCardData = {
   slug: ProjectSlug
@@ -21,15 +22,15 @@ export type ProjectCardData = {
 
 export const projectCards: ProjectCardData[] = [
   {
-    slug: 'weby',
-    title: { sk: 'Programovanie webstránok', en: 'Web development' },
+    slug: 'investicna-banka',
+    title: { sk: 'Investičná banka', en: 'Investment Bank' },
     summary: {
-      sk: 'Weby a webové aplikácie od návrhu po nasadenie. Medzi nimi StageUp – platforma pre tuningovú komunitu.',
-      en: 'Websites and web apps from design to deployment, including StageUp – a platform for the car-tuning community.',
+      sk: 'Desktopová aplikácia na osobné financie a investovanie v C# a WPF. Robili sme ju v tíme so spolužiakom a prezentoval som ju firmám na ZAIT.',
+      en: 'A desktop app for personal finance and investing, built in C# and WPF. A classmate and I made it as a team, and I presented it to companies at ZAIT.',
     },
-    tags: ['React', 'TypeScript', 'Tailwind', 'Firebase'],
-    status: { sk: '2 weby', en: '2 websites' },
-    tone: 'paper',
+    tags: ['C#', 'WPF', 'Firebase', 'LiveCharts'],
+    status: { sk: 'Tímový projekt · 1. rok praxe', en: 'Team project · work placement, year 1' },
+    tone: 'oak',
   },
   {
     slug: 'jarvis',
@@ -43,18 +44,84 @@ export const projectCards: ProjectCardData[] = [
     tone: 'forest',
   },
   {
-    slug: 'vice-city',
-    title: { sk: 'Vice City Moments', en: 'Vice City Moments' },
+    slug: 'weby',
+    title: { sk: 'Programovanie webstránok', en: 'Web development' },
     summary: {
-      sk: 'Automat, ktorý v streamoch GTA 6 nájde najlepšie momenty, zostrihá ich na výšku a naplánuje na sociálne siete.',
-      en: 'An automated system that finds the best moments in GTA 6 streams, cuts them into vertical clips and schedules them on social media.',
+      sk: 'Web pre pizzeriu v Čadci, ktorý práve robím, a menší projekt StageUp – platforma pre tuningovú komunitu postavená s pomocou AI.',
+      en: 'A website for a pizzeria in Čadča that I’m working on now, plus a smaller project, StageUp – a car-tuning community platform built with the help of AI.',
     },
-    tags: ['ffmpeg', 'Metricool'],
-    // stav karty Vice City Moments sa skladá z dátumu spustenia (pozri Projects.tsx)
-    status: { sk: 'Spúšťa sa', en: 'Launches' },
-    tone: 'oak',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
+    status: { sk: 'Rozpracované', en: 'In progress' },
+    tone: 'paper',
   },
 ]
+
+export const projectSlugs = projectCards.map((c) => c.slug)
+
+/* ---------- Investičná banka ---------- */
+
+export const bank = {
+  intro: {
+    sk: 'Desktopová aplikácia na správu osobných financií a investícií. Robili sme ju v tíme so spolužiakom počas 1. roku praxe – je to môj najväčší projekt.',
+    en: 'A desktop app for managing personal finances and investments. A classmate and I built it as a team during my first year of work placement – it’s my biggest project so far.',
+  } satisfies L,
+  /** Úspech projektu. [DOPLNIŤ: rok a presný názov podujatia ZAIT] */
+  achievement: {
+    sk: 'S projektom som postúpil a prezentoval som ho firmám na ZAIT.',
+    en: 'The project made it through the selection and I presented it to companies at ZAIT.',
+  } satisfies L,
+  /** [DOPLNIŤ: URL GitHub repozitára] – kým chýba, tlačidlo sa nezobrazí. */
+  repo: undefined as string | undefined,
+  /** Cesta k videu v /public (napr. '/projects/banka-demo.mp4'). Kým chýba, zobrazí sa placeholder. */
+  video: undefined as string | undefined,
+  /** Panely aplikácie – ku každému sa dá doplniť screenshot (`image`, napr. '/projects/banka-historia.webp'). */
+  screens: [
+    { id: 'expenses', label: { sk: 'Výpočet výdavkov', en: 'Expense calculator' }, image: undefined },
+    { id: 'history', label: { sk: 'História', en: 'History' }, image: undefined },
+    { id: 'investments', label: { sk: 'Investície', en: 'Investments' }, image: undefined },
+    { id: 'account', label: { sk: 'Účet', en: 'Account' }, image: undefined },
+    { id: 'settings', label: { sk: 'Nastavenia', en: 'Settings' }, image: undefined },
+  ] as { id: string; label: L; image?: string }[],
+  features: [
+    {
+      id: 'budget',
+      icon: 'budget',
+      title: { sk: 'Budget tracker', en: 'Budget tracker' },
+      text: {
+        sk: 'Príjmy a výdavky v kategóriách, farebný progress bar a koláčový graf (LiveCharts).',
+        en: 'Income and expenses by category, a colour-coded progress bar and a pie chart (LiveCharts).',
+      },
+    },
+    {
+      id: 'invest',
+      icon: 'invest',
+      title: { sk: 'Investície', en: 'Investments' },
+      text: {
+        sk: 'Živé ceny akcií, ETF a kryptomien (YahooFinanceApi), nákup aj čiastočný predaj pozícií.',
+        en: 'Live prices of stocks, ETFs and crypto (YahooFinanceApi), buying and partially selling positions.',
+      },
+    },
+    {
+      id: 'account',
+      icon: 'account',
+      title: { sk: 'Účet a dáta', en: 'Account & data' },
+      text: {
+        sk: 'Prihlásenie, účet, portfólio a história transakcií vo Firebase Firestore.',
+        en: 'Sign-in, account, portfolio and transaction history in Firebase Firestore.',
+      },
+    },
+    {
+      id: 'ui',
+      icon: 'ui',
+      title: { sk: 'Rozhranie', en: 'Interface' },
+      text: {
+        sk: 'Splash screen, animácie a päť panelov: Výpočet výdavkov, História, Investície, Účet a Nastavenia.',
+        en: 'A splash screen, animations and five panels: Expense calculator, History, Investments, Account and Settings.',
+      },
+    },
+  ] as { id: string; icon: 'budget' | 'invest' | 'account' | 'ui'; title: L; text: L }[],
+  tech: ['C#', '.NET', 'WPF', 'Firebase Firestore', 'LiveCharts', 'YahooFinanceApi'],
+}
 
 /* ---------- Weby ---------- */
 
@@ -69,32 +136,36 @@ export type Website = {
   url?: string
   /** Cesta k screenshotu v /public. Kým chýba, zobrazí sa placeholder. */
   image?: string
+  /** Hlavná ukážka – zobrazí sa veľká, ostatné weby ako menšie karty. */
+  featured?: boolean
 }
 
 export const websites: Website[] = [
   {
-    id: 'stageup',
-    name: { sk: 'StageUp', en: 'StageUp' },
-    description: {
-      sk: 'B2C SaaS pre slovenskú a českú tuningovú komunitu. Garáž s profilom auta, build log úprav s nákladmi a fotkami pred a po, pripomienky STK, EK, PZP a výmeny oleja na jednom mieste a komunita, kde si ľudia prezerajú buildy podľa regiónu a značky. Funguje ako PWA.',
-      en: 'A B2C SaaS for the Slovak and Czech car-tuning community. A garage with your car’s profile, a build log of modifications with costs and before/after photos, reminders for inspections, emissions checks, insurance and oil changes in one place, and a community where people browse builds by region and brand. Works as a PWA.',
-    },
-    year: '2025',
-    role: { sk: 'Navrhol a naprogramoval som ho sám, s pomocou Claude.', en: 'Designed and built by me, with help from Claude.' },
-    status: { sk: 'Beta', en: 'Beta' },
-    tech: ['Vite', 'React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'PWA'],
-    url: 'https://stageup-app.web.app',
-  },
-  {
     id: 'pizzeria',
     name: { sk: 'Web pre pizzeriu v Čadci', en: 'Website for a pizzeria in Čadca' },
     description: {
-      sk: 'Prezentačný web pre klienta – pizzeriu v Čadci.',
-      en: 'A presentation website for a client – a pizzeria in Čadca, Slovakia.',
+      sk: 'Prezentačný web pre pizzeriu v Čadci. Robím ho počas 2. roku praxe.',
+      en: 'A presentation website for a pizzeria in Čadca, Slovakia. I’m building it during my second year of work placement.',
     },
     year: '2026',
-    role: { sk: 'Zákazka pre klienta.', en: 'Client project.' },
+    role: { sk: 'Práve na ňom pracujem.', en: 'Work in progress.' },
+    status: { sk: 'Rozpracované', en: 'In progress' },
     tech: ['HTML', 'CSS'],
+    featured: true,
+  },
+  {
+    id: 'stageup',
+    name: { sk: 'StageUp', en: 'StageUp' },
+    description: {
+      sk: 'Platforma pre tuningovú komunitu: garáž s profilom auta, build log úprav a pripomienky STK, EK a PZP. Funguje ako PWA.',
+      en: 'A platform for the car-tuning community: a garage with your car’s profile, a build log of modifications and reminders for inspections and insurance. Works as a PWA.',
+    },
+    year: '2025',
+    role: { sk: 'Postavený s pomocou AI (Claude).', en: 'Built with the help of AI (Claude).' },
+    status: { sk: 'Beta', en: 'Beta' },
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'PWA'],
+    url: 'https://stageup-app.web.app',
   },
 ]
 
@@ -106,7 +177,7 @@ export type JarvisFeature = {
   text: L
   /** true = funkcia je vo vývoji (zobrazí sa štítok „Vo vývoji“) */
   inDevelopment: boolean
-  icon: 'voice' | 'wake' | 'tasks' | 'screen' | 'code' | 'notify' | 'shield'
+  icon: 'voice' | 'tasks' | 'screen' | 'code' | 'notify' | 'shield'
 }
 
 export const jarvis = {
@@ -126,12 +197,6 @@ export const jarvis = {
       icon: 'voice',
       text: { sk: 'Rozpráva po slovensky a odpovedá hlasom.', en: 'Speaks Slovak and answers out loud.' },
       inDevelopment: false,
-    },
-    {
-      id: 'wake',
-      icon: 'wake',
-      text: { sk: 'Zapne sa sám, keď poviem „Hey Jarvis“.', en: 'Wakes up on its own when I say “Hey Jarvis”.' },
-      inDevelopment: true,
     },
     {
       id: 'tasks',
@@ -164,17 +229,44 @@ export const jarvis = {
       inDevelopment: false,
     },
   ] satisfies JarvisFeature[],
-  /** Scenár hlavného videa (kým nie je video, zobrazí sa ako animované titulky). */
+  /** Scenár hlavného videa (kým nie je video, zobrazí sa ako animované titulky). Len to, čo už funguje. */
   videoScript: [
-    { who: 'me', text: { sk: 'Hey Jarvis, čo mám v ruke?', en: 'Hey Jarvis, what am I holding?' } },
+    { who: 'me', text: { sk: 'Otvor VS Code a vysvetli mi túto chybu.', en: 'Open VS Code and explain this error to me.' } },
     {
       who: 'jarvis',
       text: {
-        sk: 'Ahoj, vidím, že držíš jablko. Chceš ho nájsť v obchode a pridať do košíka?',
-        en: 'Hi, I can see you’re holding an apple. Want me to find it in a store and add it to your cart?',
+        sk: 'Otváram VS Code. Chyba je v tom, že premenná ešte nemá hodnotu – navrhujem ju najprv nastaviť.',
+        en: 'Opening VS Code. The error is that the variable has no value yet – I suggest setting it first.',
       },
     },
   ] as { who: 'me' | 'jarvis'; text: L }[],
+  /** Čo ďalej – najbližšie plány (status: 'progress' = rozpracované, 'planned' = plánované). */
+  next: [
+    {
+      id: 'wake',
+      title: { sk: 'Aktivácia hlasom', en: 'Voice activation' },
+      text: { sk: 'Zapne sa sám, keď poviem „Hey Jarvis“ – bez klávesovej skratky.', en: 'It wakes up when I say “Hey Jarvis” – no keyboard shortcut needed.' },
+      status: 'progress',
+    },
+    {
+      id: 'camera',
+      title: { sk: 'Rozpoznávanie predmetov cez kameru', en: 'Recognising objects through the camera' },
+      text: { sk: 'Ukážem mu jablko a on povie, čo držím – a ponúkne, že ho nájde v obchode.', en: 'I show it an apple and it tells me what I’m holding – and offers to find it in a store.' },
+      status: 'planned',
+    },
+    {
+      id: 'mobile',
+      title: { sk: 'Jarvis na mobile', en: 'Jarvis on mobile' },
+      text: { sk: 'Aby som ho mal pri sebe aj mimo počítača.', en: 'So I can use it away from my computer too.' },
+      status: 'planned',
+    },
+    {
+      id: 'own-ai',
+      title: { sk: 'Vlastná AI na vlastnom serveri', en: 'My own AI on my own server' },
+      text: { sk: 'Neskôr – keď bude hotový domáci server.', en: 'Later on – once my home server is ready.' },
+      status: 'planned',
+    },
+  ] as { id: string; title: L; text: L; status: 'progress' | 'planned' }[],
   /** Cesta k videu v /public (napr. '/projects/jarvis-demo.mp4'). Kým chýba, zobrazí sa placeholder. */
   video: undefined as string | undefined,
   /** Krátke názvy rozhovorov na prepínačoch pod chatom (v rovnakom poradí ako `chat`). */
@@ -187,12 +279,12 @@ export const jarvis = {
   /** Ilustračné rozhovory pre animovaný chat. */
   chat: [
     [
-      { who: 'me', text: { sk: 'Hey Jarvis, otvor VS Code.', en: 'Hey Jarvis, open VS Code.' } },
+      { who: 'me', text: { sk: 'Otvor VS Code.', en: 'Open VS Code.' } },
       { who: 'jarvis', text: { sk: 'Otváram Visual Studio Code.', en: 'Opening Visual Studio Code.' } },
       { who: 'action', text: { sk: 'Spustené: Visual Studio Code', en: 'Launched: Visual Studio Code' } },
     ],
     [
-      { who: 'me', text: { sk: 'Hey Jarvis, aké mám dnes úlohy?', en: 'Hey Jarvis, what’s on my list today?' } },
+      { who: 'me', text: { sk: 'Aké mám dnes úlohy?', en: 'What’s on my list today?' } },
       {
         who: 'jarvis',
         text: {
@@ -202,7 +294,7 @@ export const jarvis = {
       },
     ],
     [
-      { who: 'me', text: { sk: 'Hey Jarvis, vymaž priečinok Stiahnuté.', en: 'Hey Jarvis, empty my Downloads folder.' } },
+      { who: 'me', text: { sk: 'Vymaž priečinok Stiahnuté.', en: 'Empty my Downloads folder.' } },
       {
         who: 'jarvis',
         text: {
@@ -217,40 +309,4 @@ export const jarvis = {
       { who: 'action', text: { sk: 'Upozornenie: úloha dokončená', en: 'Notification: task finished' } },
     ],
   ] as { who: 'me' | 'jarvis' | 'action'; text: L }[][],
-}
-
-/* ---------- Vice City Moments ---------- */
-
-export const viceCity = {
-  intro: {
-    sk: 'Automatický systém, ktorý v streamoch GTA 6 nájde najlepšie momenty, zostrihá ich na výšku 9:16 s titulkami a naplánuje na TikTok, YouTube Shorts a Instagram Reels.',
-    en: 'An automated system that finds the best moments in GTA 6 streams, cuts them into vertical 9:16 clips with captions and schedules them on TikTok, YouTube Shorts and Instagram Reels.',
-  } satisfies L,
-  /** Dátum spustenia – stav sa podľa neho prepína sám. */
-  launchDate: '2026-11-19',
-  launchLabel: { sk: '19. 11. 2026', en: '19 Nov 2026' } satisfies L,
-  pipeline: [
-    { id: 'stream', title: { sk: 'Stream', en: 'Stream' }, text: { sk: 'Záznamy streamov GTA 6', en: 'GTA 6 stream recordings' } },
-    { id: 'find', title: { sk: 'Nájde moment', en: 'Finds the moment' }, text: { sk: 'Vyberie najlepšie chvíle', en: 'Picks the best bits' } },
-    { id: 'cut', title: { sk: 'Strih 9:16', en: '9:16 cut' }, text: { sk: 'Na výšku s titulkami cez ffmpeg', en: 'Vertical, captioned, via ffmpeg' } },
-    { id: 'plan', title: { sk: 'Naplánuje', en: 'Schedules' }, text: { sk: 'Cez Metricool', en: 'Through Metricool' } },
-    { id: 'post', title: { sk: 'Zverejní', en: 'Publishes' }, text: { sk: 'TikTok, Shorts, Reels', en: 'TikTok, Shorts, Reels' } },
-  ] satisfies { id: string; title: L; text: L }[],
-  facts: [
-    { value: '3', label: { sk: 'klipy denne na každú sieť', en: 'clips a day on each network' } },
-    { value: '1×', label: { sk: 'týždenne kompilácia top momentov', en: 'weekly compilation of top moments' } },
-    { value: '9:16', label: { sk: 'na výšku, s titulkami', en: 'vertical, with captions' } },
-  ] satisfies { value: string; label: L }[],
-  /** Len technológie – platformy sú v `channels` */
-  tech: ['ffmpeg', 'Metricool'],
-  channels: [
-    { id: 'youtube', name: 'YouTube', handle: '@streamsofvicecity', url: 'https://www.youtube.com/@streamsofvicecity' },
-    { id: 'tiktok', name: 'TikTok', handle: '@streamsofvicecity', url: 'https://www.tiktok.com/@streamsofvicecity' },
-    // [DOPLNIŤ: Instagram účet Vice City Moments] – vyplň handle a url
-    { id: 'instagram', name: 'Instagram', handle: undefined, url: undefined },
-  ] as { id: 'youtube' | 'tiktok' | 'instagram'; name: string; handle?: string; url?: string }[],
-}
-
-export function isLaunched(date = new Date()) {
-  return date >= new Date(`${viceCity.launchDate}T00:00:00`)
 }

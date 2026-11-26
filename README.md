@@ -18,7 +18,7 @@ npm run preview    # náhľad buildu na http://localhost:4173
 
 | Čo | Súbor |
 |---|---|
-| Projekty, weby, funkcie Jarvisa (`inDevelopment`), Vice City Moments | `src/data/projects.ts` |
+| Projekty (Investičná banka, Jarvis, weby), funkcie a plány Jarvisa (`inDevelopment`, `next`) | `src/data/projects.ts` |
 | Časová os „Čo práve staviam“ | `src/data/timeline.ts` |
 | Zručnosti, text O mne, úspechy | `src/data/skills.ts` |
 | Telefón, e-mail, GitHub, Instagram | `src/data/contact.ts` |
@@ -32,15 +32,21 @@ Všetky texty sú v tvare `{ sk: '…', en: '…' }`.
 Do poľa `websites` v `src/data/projects.ts` pridaj objekt (názov, popis, rok, technológie, `url`).
 Screenshot ulož do `public/projects/` (WebP, ideálne 1600 × 1000) a vyplň `image: '/projects/nazov.webp'`.
 
-### Doplnenie videa Jarvisa
-Video ulož do `public/projects/` (MP4, H.264) a v `projects.ts` nastav `jarvis.video = '/projects/jarvis-demo.mp4'`.
+### Doplnenie videa Jarvisa / Investičnej banky
+Video ulož do `public/projects/` (MP4, H.264) a v `projects.ts` nastav `jarvis.video` alebo `bank.video` (napr. `'/projects/jarvis-demo.mp4'`).
+
+### Screenshoty Investičnej banky
+Každý panel aplikácie má v `bank.screens` pole `image` – napr. `image: '/projects/banka-historia.webp'`.
 
 ## Čo ešte treba doplniť (`[DOPLNIŤ]`)
 - `SITE_URL` vo `vite.config.ts` – po výbere Firebase projektu
+- rok a presný názov podujatia ZAIT (`bank.achievement`, `timeline.ts` → `zait.year`, `skills.ts` → achievements)
+- URL GitHub repozitára Investičnej banky (`bank.repo` – kým chýba, tlačidlo sa nezobrazí)
+- screenshoty a video Investičnej banky (`bank.screens[].image`, `bank.video`)
 - screenshoty StageUp a webu pre pizzeriu (`websites[].image`)
 - demo video Jarvisa (`jarvis.video`)
+- popis hackathonu 2024 (`timeline.ts`)
 - tvoja fotka (sekcia O mne – `PhotoPlaceholder` v `src/components/sections/About.tsx`)
-- Instagram účet Vice City Moments (`viceCity.channels`)
 
 ## Nasadenie na Firebase Hosting
 

@@ -32,6 +32,44 @@ function ScreenshotFrame({ site }: { site: Website }) {
   )
 }
 
+function SiteInfo({ site, small = false }: { site: Website; small?: boolean }) {
+  const { t } = useLang()
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h4 className={`font-display font-bold tracking-[-0.025em] ${small ? 'text-step-1' : 'text-step-2'}`}>{t(site.name)}</h4>
+        {site.status && <StatusChip status="progress">{t(site.status)}</StatusChip>}
+        <span className="font-display text-[0.9rem] font-medium text-moss">{site.year}</span>
+      </div>
+      <p className={`mt-3 leading-relaxed text-forest/85 ${small ? 'text-[0.98rem]' : ''}`}>{t(site.description)}</p>
+      <p className="mt-2 text-[0.95rem] text-moss">{t(site.role)}</p>
+      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t(ui.projects.tech)}>
+        {site.tech.map((tech) => (
+          <li key={tech}>
+            <Tag>{tech}</Tag>
+          </li>
+        ))}
+      </ul>
+      {site.url && (
+        <a
+          href={site.url}
+          target="_blank" rel="noopener noreferrer"
+          className="link-draw mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-display font-semibold text-oak-ink"
+        >
+          {t(ui.projects.visit)}
+          <span className="sr-only">: {t(site.name)}</span>
+          <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 11 11 5M6 5h5v5" />
+          </svg>
+        </a>
+      )}
+    </>
+  )
+}
+
+const featured = websites.filter((w) => w.featured)
+const others = websites.filter((w) => !w.featured)
+
 export default function WebDetail({ onContact }: { onContact: () => void }) {
   const { t } = useLang()
   return (
@@ -51,40 +89,35 @@ export default function WebDetail({ onContact }: { onContact: () => void }) {
 
       <h3 className="mt-24 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.web.examples)}</h3>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-2">
-        {websites.map((site, i) => (
-          <Reveal key={site.id} delay={i * 0.1} as="article" className="group flex flex-col">
+      <div className="mt-8 grid gap-8">
+        {featured.map((site) => (
+          <Reveal key={site.id} as="article" className="group grid gap-8 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:items-center lg:gap-12">
             <ScreenshotFrame site={site} />
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <h4 className="font-display text-step-2 font-bold tracking-[-0.025em]">{t(site.name)}</h4>
-              {site.status && <StatusChip status="progress">{t(site.status)}</StatusChip>}
-              <span className="font-display text-[0.9rem] font-medium text-moss">{site.year}</span>
+            <div>
+              <SiteInfo site={site} />
             </div>
-            <p className="mt-3 leading-relaxed text-forest/85">{t(site.description)}</p>
-            <p className="mt-2 text-[0.95rem] text-moss">{t(site.role)}</p>
-            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t(ui.projects.tech)}>
-              {site.tech.map((tech) => (
-                <li key={tech}>
-                  <Tag>{tech}</Tag>
-                </li>
-              ))}
-            </ul>
-            {site.url && (
-              <a
-                href={site.url}
-                target="_blank" rel="noopener noreferrer"
-                className="link-draw mt-5 inline-flex min-h-11 items-center gap-1.5 self-start font-display font-semibold text-oak-ink"
-              >
-                {t(ui.projects.visit)}
-                <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 11 11 5M6 5h5v5" />
-                </svg>
-              </a>
-            )}
           </Reveal>
         ))}
 
-        <Reveal delay={0.2} as="article" className="md:col-span-2">
+        {others.length > 0 && (
+          <div>
+            <p className="font-display text-[0.92rem] font-semibold text-moss">{t(ui.web.more)}</p>
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              {others.map((site, i) => (
+                <Reveal
+                  key={site.id}
+                  delay={i * 0.1}
+                  as="article"
+                  className="group rounded-[var(--radius-m)] bg-paper/60 p-5 ring-1 ring-inset ring-forest/10 sm:p-6"
+                >
+                  <SiteInfo site={site} small />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <Reveal delay={0.2} as="article">
           <div className="relative overflow-hidden rounded-[var(--radius-l)] bg-forest p-8 text-cream-on-forest on-forest sm:p-12">
             <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
               <div>

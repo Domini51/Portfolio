@@ -3,12 +3,12 @@
  */
 export const meta = {
   title: {
-    sk: 'Dominik Škorvánek – weby, AI a automatizácia',
-    en: 'Dominik Škorvánek – websites, AI and automation',
+    sk: 'Dominik Škorvánek – C#, weby a AI asistent',
+    en: 'Dominik Škorvánek – C#, websites and an AI assistant',
   },
   description: {
-    sk: 'Portfólio Dominika Škorvánka, študenta IT z Kysúc: weby pre ľudí a firmy, AI asistent Jarvis a automatizácia klipov Vice City Moments.',
-    en: 'Portfolio of Dominik Škorvánek, an IT student from Kysuce, Slovakia: websites for people and businesses, the Jarvis AI assistant and the Vice City Moments clip automation.',
+    sk: 'Portfólio Dominika Škorvánka, študenta IT z Kysúc: investičná aplikácia v C# a WPF, AI asistent Jarvis a weby.',
+    en: 'Portfolio of Dominik Škorvánek, an IT student from Kysuce, Slovakia: an investing app in C# and WPF, the Jarvis AI assistant and websites.',
   },
 }
 
@@ -29,8 +29,8 @@ export const ui = {
   },
   hero: {
     lead: {
-      sk: 'Študent IT z Kysúc. Programujem weby pre ľudí a firmy, staviam vlastného AI asistenta a automatizácie, ktoré bežia samé.',
-      en: 'IT student from Kysuce, Slovakia. I build websites for people and businesses, my own AI assistant, and automations that run on their own.',
+      sk: 'Študent IT z Kysúc. Najviac robím v C# a .NET, weby a moderný frontend sa práve učím a staviam vlastného AI asistenta Jarvis.',
+      en: 'IT student from Kysuce, Slovakia. I mostly work in C# and .NET, I’m learning web and modern frontend development, and I’m building my own AI assistant, Jarvis.',
     },
     cta: { sk: 'Chcem takú stránku', en: 'I want a site like this' },
     secondary: { sk: 'Pozri projekty', en: 'See my projects' },
@@ -62,14 +62,15 @@ export const ui = {
   },
   web: {
     lead: {
-      sk: 'Web navrhnem, naprogramujem aj nasadím. Takto nejako to vyzerá, keď sa skladá – traja pomocníci, každý robí inú časť.',
-      en: 'I design, code and deploy websites. This is roughly what it looks like while one comes together – three helpers, each working on a different part.',
+      sk: 'Weby sa učím robiť od návrhu až po nasadenie. Takto nejako to vyzerá, keď sa jeden skladá – traja pomocníci, každý robí inú časť.',
+      en: 'I’m learning to build websites from design all the way to deployment. This is roughly what it looks like while one comes together – three helpers, each working on a different part.',
     },
     monitorLabel: {
       sk: 'Animácia: tri kurzory s menovkami Dominik, Claude a Jarvis postupne skladajú webstránku – navigáciu, úvod, tlačidlo, karty, obrázky a farby.',
       en: 'Animation: three cursors labelled Dominik, Claude and Jarvis gradually assemble a website – navigation, hero, button, cards, images and colours.',
     },
     examples: { sk: 'Moje weby', en: 'My websites' },
+    more: { sk: 'Menší projekt', en: 'Smaller project' },
     published: { sk: 'Zverejnené', en: 'Published' },
     wantTitle: { sk: 'Chceš web?', en: 'Want a website?' },
     wantText: {
@@ -103,14 +104,18 @@ export const ui = {
       en: 'Short illustrative conversations – not a recording of a real one.',
     },
     you: { sk: 'Ja', en: 'Me' },
+    nextTitle: { sk: 'Čo ďalej', en: 'What’s next' },
+    nextIntro: { sk: 'Na tomto pracujem alebo to chystám ako ďalšie.', en: 'What I’m working on or planning next.' },
   },
-  vcm: {
-    pipelineTitle: { sk: 'Ako to funguje', en: 'How it works' },
-    channels: { sk: 'Kanály', en: 'Channels' },
-    soon: { sk: 'čoskoro', en: 'coming soon' },
-    launches: { sk: 'Spúšťa sa s vydaním GTA 6 –', en: 'Launches with GTA 6 –' },
-    live: { sk: 'Beží od', en: 'Live since' },
-    clipSoon: { sk: 'Ukážka klipu po spustení', en: 'Clip preview after launch' },
+  bank: {
+    achievementTitle: { sk: 'Úspech', en: 'Achievement' },
+    repo: { sk: 'Kód na GitHube', en: 'Code on GitHub' },
+    screensTitle: { sk: 'Ako vyzerá', en: 'What it looks like' },
+    screensPick: { sk: 'Panely aplikácie', en: 'App panels' },
+    screenSoon: { sk: 'Screenshot pripravujem', en: 'Screenshot coming soon' },
+    videoTitle: { sk: 'Ukážka na videu', en: 'Video demo' },
+    videoSoon: { sk: 'Video pripravujem', en: 'Video coming soon' },
+    featuresTitle: { sk: 'Čo aplikácia vie', en: 'What the app does' },
   },
   building: {
     title: { sk: 'Čo práve staviam', en: 'What I’m building' },
@@ -132,7 +137,7 @@ export const ui = {
     title: { sk: 'O mne', en: 'About me' },
     photoAlt: { sk: 'Miesto na fotku Dominika', en: 'Placeholder for Dominik’s photo' },
     cta: { sk: 'Pozri moje projekty →', en: 'See my projects →' },
-    skillsTitle: { sk: 'Čo ovládam', en: 'What I work with' },
+    skillsTitle: { sk: 'Zručnosti', en: 'Skills' },
     achievementsTitle: { sk: 'Úspechy a prax', en: 'Achievements and experience' },
   },
   contact: {
@@ -189,8 +194,8 @@ export const ui = {
       en: 'This site uses no cookies or analytics, and fonts are served from the site itself. The contact form sends nothing – it opens your email app. The Firebase (Google) hosting processes technical access logs, such as your IP address, to run and protect the site. Your language choice is stored only in your browser.',
     },
     built: {
-      sk: 'Navrhol a naprogramoval som ho sám – React, TypeScript, Tailwind CSS a Motion.',
-      en: 'Designed and built by me – React, TypeScript, Tailwind CSS and Motion.',
+      sk: 'Navrhol a naprogramoval som ho s pomocou Claude Code – React, TypeScript, Tailwind CSS a Motion.',
+      en: 'Designed and built by me with the help of Claude Code – React, TypeScript, Tailwind CSS and Motion.',
     },
     top: { sk: 'Hore', en: 'Back to top' },
   },

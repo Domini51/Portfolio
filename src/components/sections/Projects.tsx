@@ -1,9 +1,9 @@
 import { m } from 'motion/react'
-import { useEffect, useState } from 'react'
-import { isLaunched, projectCards, viceCity, type ProjectCardData, type ProjectSlug } from '../../data/projects'
+import { useEffect, useState, type ComponentType } from 'react'
+import { projectCards, type ProjectCardData, type ProjectSlug } from '../../data/projects'
 import { useLang } from '../../i18n/LanguageProvider'
 import { ui } from '../../i18n/strings'
-import { JarvisVisual, ViceCityVisual, WebVisual } from '../projects/CardVisuals'
+import { BankVisual, JarvisVisual, WebVisual } from '../projects/CardVisuals'
 import { AnimatedHeading, EASE, Reveal } from '../ui/Reveal'
 
 const TONES: Record<ProjectCardData['tone'], { bg: string; text: string; sub: string; tag: string; onDark: boolean }> = {
@@ -11,6 +11,12 @@ const TONES: Record<ProjectCardData['tone'], { bg: string; text: string; sub: st
   forest: { bg: '#1E3B2F', text: 'text-cream-on-forest', sub: 'text-cream-on-forest/80', tag: 'bg-cream-on-forest/10 text-cream-on-forest ring-cream-on-forest/20', onDark: true },
   oak: { bg: '#E6D3B8', text: 'text-forest', sub: 'text-forest/80', tag: 'bg-paper/70 text-forest ring-forest/10', onDark: false },
 }
+const VISUALS: Record<ProjectSlug, ComponentType> = {
+  'investicna-banka': BankVisual,
+  jarvis: JarvisVisual,
+  weby: WebVisual,
+}
+
 export const toneBg = (slug: ProjectSlug) => TONES[projectCards.find((p) => p.slug === slug)!.tone].bg
 
 function useCanHover() {
@@ -29,17 +35,12 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
   const { t } = useLang()
   const tone = TONES[card.tone]
   const canHover = useCanHover()
-  const status =
-    card.slug === 'vice-city'
-      ? isLaunched()
-        ? { sk: `Beží od ${viceCity.launchLabel.sk}`, en: `Live since ${viceCity.launchLabel.en}` }
-        : { sk: `${card.status.sk} ${viceCity.launchLabel.sk}`, en: `${card.status.en} ${viceCity.launchLabel.en}` }
-      : card.status
-  const Visual = card.slug === 'weby' ? WebVisual : card.slug === 'jarvis' ? JarvisVisual : ViceCityVisual
+  const status = card.status
+  const Visual = VISUALS[card.slug]
 
   return (
     <m.li
-      className={`h-full ${wide ? 'md:col-span-2 lg:col-span-1' : ''}`}
+      className={`h-full ${wide ? 'md:col-span-2' : ''}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -68,7 +69,7 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
           variants={{ rest: { y: 0 }, hover: { y: -6, transition: { duration: 0.4, ease: EASE } } }}
         />
         <m.div
-          className={`flex h-full flex-col ${wide ? 'md:grid md:grid-cols-2 md:items-center md:gap-8 lg:flex' : ''}`}
+          className={`flex h-full flex-col ${wide ? 'md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-center md:gap-10 lg:gap-14' : ''}`}
           variants={{ rest: { y: 0 }, hover: { y: -6, transition: { duration: 0.4, ease: EASE } } }}
         >
           <Visual />
@@ -76,7 +77,7 @@ function ProjectCard({ card, index, onOpen, wide }: { card: ProjectCardData; ind
           <div className="mt-6">
             <span className={`font-display text-[0.85rem] font-semibold ${tone.sub}`}>{t(status)}</span>
           </div>
-          <h3 className="mt-3 font-display text-step-2 font-bold tracking-[-0.025em]">
+          <h3 className={`mt-3 font-display font-bold tracking-[-0.025em] ${wide ? 'text-step-3' : 'text-step-2'}`}>
             {t(card.title)}
             <span className="sr-only"> – {t(ui.projects.open)}</span>
           </h3>
@@ -126,9 +127,9 @@ export function Projects({ onOpen }: { onOpen: (s: ProjectSlug) => void }) {
             <p className="measure text-step-0 text-moss md:justify-self-end">{t(ui.projects.intro)}</p>
           </Reveal>
         </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:gap-6">
           {projectCards.map((card, i) => (
-            <ProjectCard key={card.slug} card={card} index={i} onOpen={onOpen} wide={i === projectCards.length - 1 && projectCards.length % 2 === 1} />
+            <ProjectCard key={card.slug} card={card} index={i} onOpen={onOpen} wide={i === 0} />
           ))}
         </ul>
       </div>

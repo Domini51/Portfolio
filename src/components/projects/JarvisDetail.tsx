@@ -1,4 +1,4 @@
-import { Bell, Code2, Mic, MonitorSmartphone, Radio, ShieldCheck, SquareMousePointer, Video } from 'lucide-react'
+import { Bell, Code2, Mic, MonitorSmartphone, ShieldCheck, SquareMousePointer, Video } from 'lucide-react'
 import { AnimatePresence, m, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { jarvis, type JarvisFeature } from '../../data/projects'
@@ -11,7 +11,6 @@ import { EASE, Reveal, Stagger, StaggerItem } from '../ui/Reveal'
 
 const ICONS: Record<JarvisFeature['icon'], typeof Mic> = {
   voice: Mic,
-  wake: Radio,
   tasks: SquareMousePointer,
   screen: MonitorSmartphone,
   code: Code2,
@@ -161,6 +160,28 @@ export default function JarvisDetail() {
         </ul>
       </Reveal>
 
+      <h3 className="mt-20 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.jarvis.nextTitle)}</h3>
+      <p className="mt-3 text-cream-on-forest/80">{t(ui.jarvis.nextIntro)}</p>
+      <Stagger as="ul" className="relative mt-8 grid gap-3 md:grid-cols-2" gap={0.08}>
+        {jarvis.next.map((n, i) => (
+          <StaggerItem
+            as="li"
+            key={n.id}
+            className="flex gap-4 rounded-[var(--radius-m)] p-5 ring-1 ring-inset ring-cream-on-forest/20 sm:p-6"
+          >
+            <span className="w-10 shrink-0 font-display text-step-2 font-bold leading-none tracking-[-0.03em] text-oak-light" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div className="min-w-0">
+              <StatusChip status={n.status} onDark>
+                {t(ui.building.status[n.status])}
+              </StatusChip>
+              <h4 className="mt-2 font-display text-[1.12rem] font-semibold leading-snug tracking-[-0.01em]">{t(n.title)}</h4>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-cream-on-forest/80">{t(n.text)}</p>
+            </div>
+          </StaggerItem>
+        ))}
+      </Stagger>
     </>
   )
 }

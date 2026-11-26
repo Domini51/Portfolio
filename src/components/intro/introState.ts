@@ -1,3 +1,5 @@
+import { projectSlugs } from '../../data/projects'
+
 /** Úvod sa prehrá raz za reláciu prehliadača. */
 export const INTRO_KEY = 'ds-intro-seen'
 
@@ -10,5 +12,5 @@ export function shouldPlayIntro() {
     return false
   }
   // Pri otvorení konkrétneho projektu (#jarvis…) úvod nezdržiava.
-  return !['#weby', '#jarvis', '#vice-city'].includes(window.location.hash)
+  return !projectSlugs.some((s) => `#${s}` === window.location.hash)
 }

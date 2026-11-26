@@ -1,4 +1,4 @@
-import { Cloud, Code2, Languages, Monitor, Network, Workflow } from 'lucide-react'
+import { BadgeCheck, Languages, Sprout, Workflow } from 'lucide-react'
 import { m } from 'motion/react'
 import { about, skillGroups, type SkillGroup } from '../../data/skills'
 import { useLang } from '../../i18n/LanguageProvider'
@@ -6,12 +6,10 @@ import { ui } from '../../i18n/strings'
 import { Monogram } from '../ui/Monogram'
 import { AnimatedHeading, EASE, Reveal, Stagger, StaggerItem } from '../ui/Reveal'
 
-const ICONS: Record<SkillGroup['icon'], typeof Code2> = {
-  frontend: Code2,
-  cloud: Cloud,
-  desktop: Monitor,
+const ICONS: Record<SkillGroup['icon'], typeof BadgeCheck> = {
+  know: BadgeCheck,
+  learn: Sprout,
   automation: Workflow,
-  network: Network,
   languages: Languages,
 }
 
@@ -102,7 +100,11 @@ export function About() {
                   <StaggerItem
                     as="li"
                     key={g.id}
-                    className="group rounded-[var(--radius-m)] bg-paper-2/70 p-5 ring-1 ring-inset ring-forest/10 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:bg-paper-2 hover:shadow-[var(--shadow-lift)]"
+                    className={`group rounded-[var(--radius-m)] p-5 transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${
+                      g.id === 'learn'
+                        ? 'border border-dashed border-forest/30 bg-paper/40 hover:bg-paper-2/70'
+                        : 'bg-paper-2/70 ring-1 ring-inset ring-forest/10 hover:bg-paper-2'
+                    }`}
                   >
                     <div className="flex items-center gap-3">
                       <span className="grid size-11 place-items-center rounded-xl bg-forest text-paper transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-[-8deg] group-hover:scale-105">

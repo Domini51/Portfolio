@@ -9,6 +9,7 @@ import { Building } from './components/sections/Building'
 import { Contact } from './components/sections/Contact'
 import { Hero } from './components/sections/Hero'
 import { Projects } from './components/sections/Projects'
+import { projectSlugs } from './data/projects'
 import { useProjectRoute } from './hooks/useHashRoute'
 import { useLang } from './i18n/LanguageProvider'
 import { ui } from './i18n/strings'
@@ -28,7 +29,7 @@ export default function App() {
   useEffect(() => {
     if (!revealed) return
     const id = decodeURIComponent(window.location.hash.slice(1))
-    if (!id || ['weby', 'jarvis', 'vice-city'].includes(id)) return
+    if (!id || (projectSlugs as string[]).includes(id)) return
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
   }, [revealed])
 

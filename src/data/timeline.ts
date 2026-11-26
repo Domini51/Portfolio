@@ -1,5 +1,4 @@
 import type { L } from '../i18n/LanguageProvider'
-import { isLaunched, viceCity } from './projects'
 
 /**
  * ČASOVÁ OS – životopis aj plány v jednom.
@@ -14,7 +13,7 @@ export type TimelineItem = {
   title: L
   text?: L
   status: TimelineStatus
-  /** Odkaz na detail projektu (#weby, #jarvis, #vice-city) */
+  /** Odkaz na detail projektu (#investicna-banka, #jarvis, #weby) */
   link?: string
   /** Zobrazí sa v hero sekcii v karte „Teraz staviam“ */
   showInHero?: boolean
@@ -23,8 +22,7 @@ export type TimelineItem = {
   runs?: L[]
 }
 
-const vcmLaunched = isLaunched()
-
+/** Len podstatné míľniky. Plány Jarvisa sú v jeho detaile (projects.ts → jarvis.next). */
 export const timeline: TimelineItem[] = [
   {
     id: 'hackathon-2024',
@@ -35,44 +33,22 @@ export const timeline: TimelineItem[] = [
     status: 'done',
   },
   {
-    id: 'hackathon-2025',
-    year: '2025',
-    title: { sk: 'Hackathon – umiestnenie v top 5', en: 'Hackathon – top 5 finish' },
-    // [DOPLNIŤ: popis hackathonu 2025] – názov podujatia, čo ste postavili, tím
-    text: { sk: 'Popis doplním', en: 'Description coming soon' },
-    status: 'done',
-  },
-  {
     id: 'practice-1',
     year: '2025',
     title: { sk: '1. rok praxe – Siemens a Kross', en: 'Year 1 of work placement – Siemens and Kross' },
-    text: { sk: 'Desktopové aplikácie v C# a WPF.', en: 'Desktop applications in C# and WPF.' },
-    status: 'done',
-  },
-  {
-    id: 'stageup',
-    year: '2025',
-    title: { sk: 'StageUp (beta)', en: 'StageUp (beta)' },
     text: {
-      sk: 'Platforma pre tuningovú komunitu – garáž, build logy, pripomienky STK, EK a PZP.',
-      en: 'A platform for the car-tuning community – garage, build logs, inspection and insurance reminders.',
+      sk: 'Investičná banka – desktopová aplikácia v C# a WPF, ktorú sme robili v tíme so spolužiakom.',
+      en: 'Investment Bank – a desktop app in C# and WPF that a classmate and I built as a team.',
     },
     status: 'done',
-    link: '#weby',
+    link: '#investicna-banka',
   },
   {
-    id: 'practice-2',
-    year: '2026',
-    title: { sk: '2. rok praxe – Siemens a Kross', en: 'Year 2 of work placement – Siemens and Kross' },
-    text: { sk: 'Web: HTML, CSS a JavaScript.', en: 'Web: HTML, CSS and JavaScript.' },
+    id: 'zait',
+    // [DOPLNIŤ: rok a presný názov podujatia ZAIT] – vyplň `year`
+    title: { sk: 'Investičná banka prezentovaná firmám na ZAIT', en: 'Investment Bank presented to companies at ZAIT' },
     status: 'done',
-  },
-  {
-    id: 'pizzeria',
-    year: '2026',
-    title: { sk: 'Web pre pizzeriu v Čadci', en: 'Website for a pizzeria in Čadca' },
-    status: 'done',
-    link: '#weby',
+    link: '#investicna-banka',
   },
   {
     id: 'jarvis-1',
@@ -86,36 +62,20 @@ export const timeline: TimelineItem[] = [
     link: '#jarvis',
   },
   {
-    id: 'vice-city',
+    id: 'practice-2',
     year: '2026',
-    title: vcmLaunched
-      ? { sk: `Vice City Moments – spustené ${viceCity.launchLabel.sk}`, en: `Vice City Moments – launched ${viceCity.launchLabel.en}` }
-      : { sk: `Vice City Moments – spustenie ${viceCity.launchLabel.sk}`, en: `Vice City Moments – launching ${viceCity.launchLabel.en}` },
-    text: {
-      sk: 'Automatické klipy zo streamov GTA 6 na TikTok, YouTube Shorts a Instagram Reels.',
-      en: 'Automatic clips from GTA 6 streams for TikTok, YouTube Shorts and Instagram Reels.',
-    },
-    status: vcmLaunched ? 'done' : 'progress',
-    link: '#vice-city',
-    showInHero: !vcmLaunched,
-  },
-  {
-    id: 'hey-jarvis',
-    title: { sk: 'Jarvis 2.0 – „Hey Jarvis“', en: 'Jarvis 2.0 – “Hey Jarvis”' },
-    text: {
-      sk: 'Aktivácia hlasom namiesto klávesovej skratky.',
-      en: 'Voice activation instead of a keyboard shortcut.',
-    },
+    title: { sk: '2. rok praxe – web pre pizzeriu v Čadci', en: 'Year 2 of work placement – a website for a pizzeria in Čadca' },
+    text: { sk: 'HTML a CSS.', en: 'HTML and CSS.' },
     status: 'progress',
-    link: '#jarvis',
+    link: '#weby',
     showInHero: true,
   },
   {
     id: 'server',
     title: { sk: 'Vlastný server', en: 'My own server' },
     text: {
-      sk: 'Repasovaná herná zostava sa mení na domáci server, na ktorom bude 24/7 bežať automatizácia klipov.',
-      en: 'A refurbished gaming PC turning into a home server that will run the clip automation 24/7.',
+      sk: 'Repasovaná herná zostava sa mení na domáci server, ktorý pobeží 24/7.',
+      en: 'A refurbished gaming PC turning into a home server that will run 24/7.',
     },
     status: 'progress',
     showInHero: true,
@@ -138,19 +98,8 @@ export const timeline: TimelineItem[] = [
       },
     ],
     runs: [
-      { sk: 'Automatizácia klipov Vice City Moments 24/7', en: 'Vice City Moments clip automation, 24/7' },
-      { sk: 'Renderovanie cez ffmpeg', en: 'Rendering with ffmpeg' },
       { sk: 'Služby v Dockeri', en: 'Services in Docker' },
+      { sk: 'Neskôr vlastná AI pre Jarvisa', en: 'Later, my own AI for Jarvis' },
     ],
-  },
-  {
-    id: 'jarvis-mobile',
-    title: { sk: 'Jarvis na mobile', en: 'Jarvis on mobile' },
-    status: 'planned',
-  },
-  {
-    id: 'own-ai',
-    title: { sk: 'Vlastná AI na vlastnom serveri', en: 'My own AI on my own server' },
-    status: 'planned',
   },
 ]

@@ -7,9 +7,9 @@ import { ui } from '../../i18n/strings'
 import { toneBg } from '../sections/Projects'
 import { EASE } from '../ui/Reveal'
 
-const WebDetail = lazy(() => import('./WebDetail'))
+const BankDetail = lazy(() => import('./BankDetail'))
 const JarvisDetail = lazy(() => import('./JarvisDetail'))
-const ViceCityDetail = lazy(() => import('./ViceCityDetail'))
+const WebDetail = lazy(() => import('./WebDetail'))
 
 /** Tenký pruh pod hlavičkou panela – ukazuje, koľko obsahu je už prečítané. */
 function ScrollProgress({ container }: { container: RefObject<HTMLDivElement | null> }) {
@@ -246,9 +246,9 @@ export function ProjectPanel({ slug, onClose }: { slug: ProjectSlug; onClose: (t
               {t(card.title)}
             </m.h2>
             <Suspense fallback={<div className="min-h-[60vh]" />}>
-              {slug === 'weby' && <WebDetail onContact={goContact} />}
+              {slug === 'investicna-banka' && <BankDetail />}
               {slug === 'jarvis' && <JarvisDetail />}
-              {slug === 'vice-city' && <ViceCityDetail />}
+              {slug === 'weby' && <WebDetail onContact={goContact} />}
             </Suspense>
           </div>
           <ScrollHint container={panelRef} bg={dark ? '#1E3B2F' : toneBg(slug)} dark={dark} />

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { ProjectSlug } from '../data/projects'
+import { projectSlugs, type ProjectSlug } from '../data/projects'
 
-const SLUGS: ProjectSlug[] = ['weby', 'jarvis', 'vice-city']
+const SLUGS: ProjectSlug[] = projectSlugs
 
 function readSlug(): ProjectSlug | null {
   const hash = decodeURIComponent(window.location.hash.slice(1))

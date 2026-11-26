@@ -74,8 +74,19 @@ export const bank = {
   presentation: 'https://canva.link/3sjmoo007mgi0y3' as string | undefined,
   /** [DOPLNIŤ: URL GitHub repozitára – až po odstránení API kľúča z repozitára] – kým chýba, tlačidlo sa nezobrazí. */
   repo: undefined as string | undefined,
-  /** Cesta k videu v /public (napr. '/projects/banka-demo.mp4'). Kým chýba, zobrazí sa placeholder. */
-  video: undefined as string | undefined,
+  /** Galéria videí v /public/projects/banka/ – prvé sa zobrazí ako hlavné. Poster = náhľad videa. Rozmery 1920 × 992. */
+  videos: [
+    { id: 'registracia', label: { sk: 'Registrácia a prihlásenie', en: 'Sign-up and sign-in' } },
+    { id: 'vydavky', label: { sk: 'Výpočet výdavkov', en: 'Expense calculator' } },
+    { id: 'investicie', label: { sk: 'Investície', en: 'Investments' } },
+    { id: 'ucet', label: { sk: 'Účet a portfólio', en: 'Account & portfolio' } },
+    { id: 'nastavenia', label: { sk: 'Nastavenia a tmavý režim', en: 'Settings & dark mode' } },
+  ].map((v) => ({ ...v, src: `/projects/banka/${v.id}.mp4`, poster: `/projects/banka/${v.id}-nahlad.jpg` })) as {
+    id: string
+    label: L
+    src: string
+    poster: string
+  }[],
   /** Panely aplikácie – ku každému sa dá doplniť screenshot (`image`, napr. '/projects/banka-historia.webp'). */
   screens: [
     { id: 'expenses', label: { sk: 'Výpočet výdavkov', en: 'Expense calculator' }, image: undefined },

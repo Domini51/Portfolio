@@ -33,7 +33,8 @@ Do poľa `websites` v `src/data/projects.ts` pridaj objekt (názov, popis, rok, 
 Screenshot ulož do `public/projects/` (WebP, ideálne 1600 × 1000) a vyplň `image: '/projects/nazov.webp'`.
 
 ### Doplnenie videa Jarvisa / Investičnej banky
-Video ulož do `public/projects/` (MP4, H.264) a v `projects.ts` nastav `jarvis.video` alebo `bank.video` (napr. `'/projects/jarvis-demo.mp4'`).
+Video Jarvisa ulož do `public/projects/` (MP4, H.264) a v `projects.ts` nastav `jarvis.video` (napr. `'/projects/jarvis-demo.mp4'`).
+Videá Investičnej banky sú v `public/projects/banka/` (`<id>.mp4` + náhľad `<id>-nahlad.jpg`), zoznam je v `bank.videos`.
 
 ### Screenshoty Investičnej banky
 Každý panel aplikácie má v `bank.screens` pole `image` – napr. `image: '/projects/banka-historia.webp'`.
@@ -42,7 +43,7 @@ Každý panel aplikácie má v `bank.screens` pole `image` – napr. `image: '/p
 - `SITE_URL` vo `vite.config.ts` – po výbere Firebase projektu
 - rok a presný názov podujatia ZAIT (`bank.achievement`, `timeline.ts` → `zait.year`, `skills.ts` → achievements)
 - URL GitHub repozitára Investičnej banky (`bank.repo` – kým chýba, tlačidlo sa nezobrazí)
-- screenshoty a video Investičnej banky (`bank.screens[].image`, `bank.video`)
+- screenshoty Investičnej banky (`bank.screens[].image`)
 - screenshoty StageUp a webu pre pizzeriu (`websites[].image`)
 - demo video Jarvisa (`jarvis.video`)
 - popis hackathonu 2024 (`timeline.ts`)

@@ -115,8 +115,7 @@ export const ui = {
     screensTitle: { sk: 'Ako vyzerá', en: 'What it looks like' },
     screensPick: { sk: 'Panely aplikácie', en: 'App panels' },
     screenSoon: { sk: 'Screenshot pripravujem', en: 'Screenshot coming soon' },
-    videoTitle: { sk: 'Ukážka na videu', en: 'Video demo' },
-    videoSoon: { sk: 'Video pripravujem', en: 'Video coming soon' },
+    videoTitle: { sk: 'Ukážky na videu', en: 'Video demos' },
     featuresTitle: { sk: 'Čo aplikácia vie', en: 'What the app does' },
   },
   building: {

@@ -1,4 +1,4 @@
-import { ChartPie, Presentation, ReceiptText, ShieldCheck, Sparkles, SunMoon, TrendingUp, Trophy, UserRound, Video } from 'lucide-react'
+import { ChartPie, Play, Presentation, ReceiptText, ShieldCheck, Sparkles, SunMoon, TrendingUp, Trophy, UserRound } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
 import { useState } from 'react'
 import { bank } from '../../data/projects'
@@ -77,22 +77,66 @@ function Screens() {
   )
 }
 
-function VideoBlock() {
+/** Galéria videí: hore veľké video, pod ním náhľady – kliknutím sa video prepne a spustí. */
+function VideoGallery() {
   const { t } = useLang()
-  if (bank.video) {
-    return (
-      <video className="aspect-video w-full rounded-[var(--radius-m)] bg-forest-ink" controls preload="metadata" playsInline>
-        <source src={bank.video} type="video/mp4" />
-      </video>
-    )
-  }
+  const [active, setActive] = useState(0)
+  // po kliknutí na náhľad sa nové video samo spustí; pri otvorení detailu nie
+  const [picked, setPicked] = useState(false)
+  const video = bank.videos[active]!
+
   return (
-    // [DOPLNIŤ: video Investičnej banky] – ulož do /public/projects/ a vyplň `bank.video` v projects.ts
-    <div className="grid aspect-video w-full place-items-center rounded-[var(--radius-m)] bg-forest text-cream-on-forest ring-1 ring-inset ring-forest/10">
-      <div className="text-center">
-        <Video className="mx-auto size-8 text-cream-on-forest/60" strokeWidth={1.5} aria-hidden="true" />
-        <p className="mt-3 font-display text-[0.9rem] font-semibold text-cream-on-forest/85">{t(ui.bank.videoSoon)}</p>
-      </div>
+    <div>
+      <video
+        key={video.id}
+        className="aspect-[1920/992] w-full rounded-[var(--radius-m)] bg-forest-ink shadow-[var(--shadow-lift)]"
+        src={video.src}
+        poster={video.poster}
+        width={1920}
+        height={992}
+        controls
+        muted
+        playsInline
+        preload="none"
+        autoPlay={picked}
+        aria-label={t(video.label)}
+      />
+      {/* mobil: vodorovne posúvateľný rad, od md mriežka 5 stĺpcov */}
+      <ul className="-mx-1 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
+        {bank.videos.map((v, i) => (
+          <li key={v.id} className="w-[44%] shrink-0 snap-start sm:w-[30%] md:w-auto">
+            <button
+              type="button"
+              aria-pressed={i === active}
+              onClick={(e) => {
+                setActive(i)
+                setPicked(true)
+                // na mobile posunie rad náhľadov tak, aby bol vybraný celý viditeľný
+                e.currentTarget.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
+              }}
+              className={`group block w-full rounded-xl p-1.5 text-left transition-colors ${
+                i === active ? 'bg-forest text-cream-on-forest' : 'hover:bg-paper'
+              }`}
+            >
+              <img
+                src={v.poster}
+                alt=""
+                width={1920}
+                height={992}
+                loading="lazy"
+                decoding="async"
+                className={`aspect-[1920/992] w-full rounded-lg object-cover ring-1 ring-inset ring-forest/10 transition-opacity ${
+                  i === active ? '' : 'opacity-80 group-hover:opacity-100'
+                }`}
+              />
+              <span className="mt-1.5 flex min-h-9 items-start gap-1.5 px-1 font-display text-[0.85rem] font-semibold leading-snug">
+                {i === active && <Play className="mt-0.5 size-3.5 shrink-0" fill="currentColor" strokeWidth={0} aria-hidden="true" />}
+                {t(v.label)}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -160,7 +204,7 @@ export default function BankDetail() {
 
       <Reveal className="mx-auto mt-16 max-w-4xl">
         <h3 className="mb-5 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.bank.videoTitle)}</h3>
-        <VideoBlock />
+        <VideoGallery />
       </Reveal>
 
       <h3 className="mt-16 font-display text-step-3 font-bold tracking-[-0.03em]">{t(ui.bank.featuresTitle)}</h3>

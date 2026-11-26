@@ -1,4 +1,4 @@
-import { ChartPie, LayoutDashboard, TrendingUp, Trophy, UserRound, Video } from 'lucide-react'
+import { ChartPie, Presentation, ReceiptText, ShieldCheck, Sparkles, SunMoon, TrendingUp, Trophy, UserRound, Video } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
 import { useState } from 'react'
 import { bank } from '../../data/projects'
@@ -9,10 +9,13 @@ import { Tag } from '../ui/Button'
 import { EASE, Reveal, Stagger, StaggerItem } from '../ui/Reveal'
 
 const ICONS = {
+  auth: ShieldCheck,
   budget: ChartPie,
   invest: TrendingUp,
   account: UserRound,
-  ui: LayoutDashboard,
+  history: ReceiptText,
+  ai: Sparkles,
+  ui: SunMoon,
 } satisfies Record<(typeof bank.features)[number]['icon'], typeof ChartPie>
 
 /** Okno aplikácie s panelmi – ku každému panelu sa dá doplniť screenshot v projects.ts. */
@@ -122,15 +125,31 @@ export default function BankDetail() {
             <p className="mt-1 font-display text-step-1 font-semibold leading-snug tracking-[-0.015em]">{t(bank.achievement)}</p>
           </div>
         </div>
-        {bank.repo && (
-          <a
-            href={bank.repo}
-            target="_blank" rel="noopener noreferrer"
-            className="group inline-flex min-h-11 items-center gap-2 self-start justify-self-start rounded-full bg-paper px-5 py-3 font-display font-semibold shadow-[var(--shadow-lift)] ring-1 ring-inset ring-forest/15 transition-transform duration-300 hover:-translate-y-0.5 md:self-center"
-          >
-            <BrandIcon name="github" className="size-5" />
-            {t(ui.bank.repo)}
-          </a>
+        {(bank.presentation || bank.repo) && (
+          <div className="flex flex-wrap gap-3 self-start md:flex-col md:self-center">
+            {bank.presentation && (
+              <a
+                href={bank.presentation}
+                target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 py-3 font-display font-semibold text-paper shadow-[var(--shadow-lift)] transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <Presentation className="size-5" strokeWidth={1.8} aria-hidden="true" />
+                {t(ui.bank.presentation)}
+                <span className="sr-only"> {t(ui.bank.newTab)}</span>
+              </a>
+            )}
+            {bank.repo && (
+              <a
+                href={bank.repo}
+                target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 py-3 font-display font-semibold shadow-[var(--shadow-lift)] ring-1 ring-inset ring-forest/15 transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <BrandIcon name="github" className="size-5" />
+                {t(ui.bank.repo)}
+                <span className="sr-only"> {t(ui.bank.newTab)}</span>
+              </a>
+            )}
+          </div>
         )}
       </m.div>
 

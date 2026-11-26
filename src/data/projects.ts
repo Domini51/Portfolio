@@ -25,10 +25,10 @@ export const projectCards: ProjectCardData[] = [
     slug: 'investicna-banka',
     title: { sk: 'Investičná banka', en: 'Investment Bank' },
     summary: {
-      sk: 'Desktopová aplikácia na osobné financie a investovanie v C# a WPF. Robili sme ju v tíme so spolužiakom a prezentoval som ju firmám na ZAIT.',
-      en: 'A desktop app for personal finance and investing, built in C# and WPF. A classmate and I made it as a team, and I presented it to companies at ZAIT.',
+      sk: 'Desktopová aplikácia na osobné financie a investovanie v C# a WPF. Robili sme ju v tíme so spolužiakom a prezentovali sme ju firmám na ZAIT.',
+      en: 'A desktop app for personal finance and investing, built in C# and WPF. A classmate and I made it as a team and presented it to companies at ZAIT.',
     },
-    tags: ['C#', 'WPF', 'Firebase', 'LiveCharts'],
+    tags: ['C#', 'WPF', '.NET 8', 'Firebase', 'Gemini'],
     status: { sk: 'Tímový projekt · 1. rok praxe', en: 'Team project · work placement, year 1' },
     tone: 'oak',
   },
@@ -62,15 +62,17 @@ export const projectSlugs = projectCards.map((c) => c.slug)
 
 export const bank = {
   intro: {
-    sk: 'Desktopová aplikácia na správu osobných financií a investícií. Robili sme ju v tíme so spolužiakom počas 1. roku praxe – je to môj najväčší projekt.',
-    en: 'A desktop app for managing personal finances and investments. A classmate and I built it as a team during my first year of work placement – it’s my biggest project so far.',
+    sk: 'Desktopová aplikácia na správu osobných financií a investícií v C#, WPF a .NET 8. Robili sme ju vo dvojici so spolužiakom počas 1. roku praxe – je to môj najväčší projekt.',
+    en: 'A desktop app for managing personal finances and investments, built in C#, WPF and .NET 8. A classmate and I built it as a two-person team during my first year of work placement – it’s my biggest project so far.',
   } satisfies L,
   /** Úspech projektu. [DOPLNIŤ: rok a presný názov podujatia ZAIT] */
   achievement: {
-    sk: 'S projektom som postúpil a prezentoval som ho firmám na ZAIT.',
-    en: 'The project made it through the selection and I presented it to companies at ZAIT.',
+    sk: 'S projektom sme postúpili a prezentovali sme ho firmám na ZAIT.',
+    en: 'The project made it through the selection and we presented it to companies at ZAIT.',
   } satisfies L,
-  /** [DOPLNIŤ: URL GitHub repozitára] – kým chýba, tlačidlo sa nezobrazí. */
+  /** Prezentácia projektu (Canva). */
+  presentation: 'https://canva.link/3sjmoo007mgi0y3' as string | undefined,
+  /** [DOPLNIŤ: URL GitHub repozitára – až po odstránení API kľúča z repozitára] – kým chýba, tlačidlo sa nezobrazí. */
   repo: undefined as string | undefined,
   /** Cesta k videu v /public (napr. '/projects/banka-demo.mp4'). Kým chýba, zobrazí sa placeholder. */
   video: undefined as string | undefined,
@@ -84,12 +86,21 @@ export const bank = {
   ] as { id: string; label: L; image?: string }[],
   features: [
     {
+      id: 'auth',
+      icon: 'auth',
+      title: { sk: 'Registrácia a prihlásenie', en: 'Sign-up and sign-in' },
+      text: {
+        sk: 'Heslá sú bezpečne hashované cez BCrypt, heslo si používateľ vie aj zmeniť.',
+        en: 'Passwords are securely hashed with BCrypt, and users can change their password.',
+      },
+    },
+    {
       id: 'budget',
       icon: 'budget',
-      title: { sk: 'Budget tracker', en: 'Budget tracker' },
+      title: { sk: 'Výpočet výdavkov', en: 'Expense calculator' },
       text: {
-        sk: 'Príjmy a výdavky v kategóriách, farebný progress bar a koláčový graf (LiveCharts).',
-        en: 'Income and expenses by category, a colour-coded progress bar and a pie chart (LiveCharts).',
+        sk: 'Príjem a výdavky v kategóriách, prehľadné metriky a graf výdavkov (LiveCharts).',
+        en: 'Income and expenses by category, clear metrics and an expense chart (LiveCharts).',
       },
     },
     {
@@ -97,17 +108,35 @@ export const bank = {
       icon: 'invest',
       title: { sk: 'Investície', en: 'Investments' },
       text: {
-        sk: 'Živé ceny akcií, ETF a kryptomien (YahooFinanceApi), nákup aj čiastočný predaj pozícií.',
-        en: 'Live prices of stocks, ETFs and crypto (YahooFinanceApi), buying and partially selling positions.',
+        sk: 'Živé ceny akcií, ETF a kryptomien z Yahoo Finance a rozdelenie investícií pomocou sliderov.',
+        en: 'Live prices of stocks, ETFs and crypto from Yahoo Finance, and splitting investments with sliders.',
       },
     },
     {
       id: 'account',
       icon: 'account',
-      title: { sk: 'Účet a dáta', en: 'Account & data' },
+      title: { sk: 'Účet a portfólio', en: 'Account & portfolio' },
       text: {
-        sk: 'Prihlásenie, účet, portfólio a história transakcií vo Firebase Firestore.',
-        en: 'Sign-in, account, portfolio and transaction history in Firebase Firestore.',
+        sk: 'Pozície s aktuálnymi kurzami, graf portfólia, nákup aj čiastočný predaj.',
+        en: 'Positions with current prices, a portfolio chart, buying and partial selling.',
+      },
+    },
+    {
+      id: 'history',
+      icon: 'history',
+      title: { sk: 'História transakcií', en: 'Transaction history' },
+      text: {
+        sk: 'Prehľad všetkých nákupov a predajov na jednom mieste, uložený vo Firebase Firestore.',
+        en: 'Every purchase and sale in one place, stored in Firebase Firestore.',
+      },
+    },
+    {
+      id: 'ai',
+      icon: 'ai',
+      title: { sk: 'AI asistent', en: 'AI assistant' },
+      text: {
+        sk: 'Asistent na Google Gemini, ktorý pozná finančné údaje používateľa a radí mu.',
+        en: 'An assistant powered by Google Gemini that knows the user’s financial data and gives advice.',
       },
     },
     {
@@ -115,12 +144,12 @@ export const bank = {
       icon: 'ui',
       title: { sk: 'Rozhranie', en: 'Interface' },
       text: {
-        sk: 'Splash screen, animácie a päť panelov: Výpočet výdavkov, História, Investície, Účet a Nastavenia.',
-        en: 'A splash screen, animations and five panels: Expense calculator, History, Investments, Account and Settings.',
+        sk: 'Svetlá a tmavá téma, splash screen a animácie.',
+        en: 'Light and dark theme, a splash screen and animations.',
       },
     },
-  ] as { id: string; icon: 'budget' | 'invest' | 'account' | 'ui'; title: L; text: L }[],
-  tech: ['C#', '.NET', 'WPF', 'Firebase Firestore', 'LiveCharts', 'YahooFinanceApi'],
+  ] as { id: string; icon: 'auth' | 'budget' | 'invest' | 'account' | 'history' | 'ai' | 'ui'; title: L; text: L }[],
+  tech: ['C#', 'WPF', '.NET 8', 'Firebase Firestore', 'LiveCharts', 'YahooFinanceApi', 'Gemini API', 'BCrypt'],
 }
 
 /* ---------- Weby ---------- */

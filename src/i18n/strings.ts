@@ -110,6 +110,8 @@ export const ui = {
   bank: {
     achievementTitle: { sk: 'Úspech', en: 'Achievement' },
     repo: { sk: 'Kód na GitHube', en: 'Code on GitHub' },
+    presentation: { sk: 'Pozri prezentáciu', en: 'View the presentation' },
+    newTab: { sk: '(otvorí sa v novej karte)', en: '(opens in a new tab)' },
     screensTitle: { sk: 'Ako vyzerá', en: 'What it looks like' },
     screensPick: { sk: 'Panely aplikácie', en: 'App panels' },
     screenSoon: { sk: 'Screenshot pripravujem', en: 'Screenshot coming soon' },

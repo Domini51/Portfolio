@@ -40,7 +40,6 @@ Videá Investičnej banky sú v `public/projects/banka/` (`<id>.mp4` + náhľad 
 Každý panel aplikácie má v `bank.screens` pole `image` – napr. `image: '/projects/banka-historia.webp'`.
 
 ## Čo ešte treba doplniť (`[DOPLNIŤ]`)
-- `SITE_URL` vo `vite.config.ts` – po výbere Firebase projektu
 - rok a presný názov podujatia ZAIT (`bank.achievement`, `timeline.ts` → `zait.year`, `skills.ts` → achievements)
 - URL GitHub repozitára Investičnej banky (`bank.repo` – kým chýba, tlačidlo sa nezobrazí)
 - screenshoty Investičnej banky (`bank.screens[].image`)

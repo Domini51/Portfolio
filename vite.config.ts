@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
  * [DOPLNIŤ: URL] Po výbere Firebase projektu sem daj skutočnú adresu (bez lomky na konci),
  * napr. 'https://nazov-projektu.web.app' alebo vlastnú doménu.
  */
-const SITE_URL = 'https://DOPLNIT-PROJEKT.web.app'
+const SITE_URL = 'https://dominik-skorvanek.web.app'
 
 function siteFiles(): Plugin {
   return {
